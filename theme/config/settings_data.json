@@ -10,7 +10,6 @@
     "cutoff_hour": 14,
     "transit_days": 4,
     "cart_gift_options": true,
-    "badge_names": "Back in stock, New",
     "lead_natural": 3,
     "lead_smoked": 5,
     "lead_black": 10,

@@ -11,21 +11,10 @@
   <div class="card__img">
     {% render 'image', image: product.featured_media.preview_image, sizes: '(max-width: 760px) 50vw, 25vw', widths: '400,600,1000', alt: product.featured_media.alt %}
     {%- liquid
-      comment
-        A badge:Name tag shows only when Name is on the theme's badge list (Theme settings > Badges).
-      endcomment
       assign badge = product.metafields.fold.badge
-      assign allowed = settings.badge_names | downcase | split: ','
       for tag in product.tags
         if tag contains "badge:"
-          assign name = tag | remove_first: "badge:"
-          assign key = name | downcase | strip
-          for a in allowed
-            assign a_key = a | strip
-            if a_key == key
-              assign badge = name
-            endif
-          endfor
+          assign badge = tag | remove_first: "badge:"
         endif
       endfor
     -%}

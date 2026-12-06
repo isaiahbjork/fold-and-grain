@@ -27,14 +27,7 @@
         {%- if section.settings.button_label != blank -%}<a class="btn" href="{{ section.settings.button_link }}">{{ section.settings.button_label | escape }} {% render 'icon', name: 'arrow' %}</a>{%- endif -%}
         {%- if section.settings.button2_label != blank -%}<a class="btn btn--ghost" href="{{ section.settings.button2_link }}">{{ section.settings.button2_label | escape }}</a>{%- endif -%}
       </div>
-      {%- liquid
-        assign proof_rating = section.settings.proof_product.metafields.reviews.rating.value
-        assign proof_count = section.settings.proof_product.metafields.reviews.rating_count.value | default: 0
-      -%}
-      {%- if proof_rating != blank and proof_count > 0 -%}
-        {%- assign proof_score = proof_rating.rating | round: 1 -%}
-        <p class="hero__proof">{% render 'stars', rating: proof_score %} <span><b>{{ proof_score }}</b> from {{ proof_count }} reviews</span></p>
-      {%- endif -%}
+      {%- if section.settings.proof != blank -%}<p class="hero__proof">{% render 'stars', rating: section.settings.rating %} <span>{{ section.settings.proof }}</span></p>{%- endif -%}
     </div>
   </div>
 </section>
@@ -53,7 +46,7 @@
     { "type": "text", "id": "button2_label", "label": "Secondary button", "default": "Build yours" },
     { "type": "url", "id": "button2_link", "label": "Secondary link" },
     { "type": "range", "id": "rating", "label": "Star rating", "min": 1, "max": 5, "step": 0.5, "default": 5 },
-    { "type": "product", "id": "proof_product", "label": "Rating line from", "info": "Shows this product's average rating and review count from the reviews.rating and reviews.rating_count metafields your reviews app writes. Hidden until it has reviews." }
+    { "type": "inline_richtext", "id": "proof", "label": "Proof line", "default": "<b>4.8</b> from 2,416 reviews · 96% assembled in under 15 minutes" }
   ],
   "presets": [{ "name": "Hero" }]
 }

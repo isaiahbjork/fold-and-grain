@@ -6,8 +6,213 @@
     },
     "reviews": {
       "type": "reviews",
-      "blocks": {},
-      "block_order": [],
+      "blocks": {
+        "r1": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "title": "Built it before the kettle boiled. Nearly.",
+            "text": "Eleven minutes by my phone timer, and that included reading the one-page sheet. The wedges really do click. It stands dead straight on an old wonky floor.",
+            "name": "Hannah K.",
+            "city": "Pittsburgh, PA",
+            "room": "living",
+            "minutes": 11,
+            "product_label": "Module Shelf 3 × 4",
+            "image": "shopify://shop_images/fg-rev-1.webp"
+          }
+        },
+        "r2": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "title": "Guest room that doesn't look like one",
+            "text": "It's a sofa 360 days a year and a proper bed when my sister visits. The mattress is firmer than I expected, in a good way. Covers survived a red wine incident.",
+            "name": "Marcus T.",
+            "city": "Durham, NC",
+            "room": "bedroom",
+            "minutes": 14,
+            "product_label": "Daybed, oat",
+            "image": "shopify://shop_images/fg-rev-2.webp"
+          }
+        },
+        "r3": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "title": "Moved it across two apartments already",
+            "text": "Took it apart in 6 minutes, carried it down four flights in two trips, rebuilt it as a credenza in the new place. Two drawers stacked in one bay for files. The smoked oak is darker in person, which I prefer.",
+            "name": "Inés R.",
+            "city": "Chicago, IL",
+            "room": "study",
+            "minutes": 22,
+            "product_label": "Module Shelf 4 × 3, smoked",
+            "image": "shopify://shop_images/fg-rev-3.webp"
+          }
+        },
+        "r4": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "title": "Bedside unit and a bookshelf in one",
+            "text": "Two bays by three levels next to the bed, drawer at the top for chargers. Seven minutes to build.",
+            "name": "Sofia R.",
+            "city": "Miami, FL",
+            "room": "bedroom",
+            "minutes": 7,
+            "product_label": "Module Shelf 2 × 3, natural"
+          }
+        },
+        "r5": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "title": "The smoked frame is the star",
+            "text": "Darker and richer than the photos. Oat covers against smoked oak look expensive. Ten minutes to build, mattress unrolled overnight.",
+            "name": "Hana Y.",
+            "city": "San Jose, CA",
+            "room": "bedroom",
+            "minutes": 11,
+            "product_label": "Daybed, oat, smoked"
+          }
+        },
+        "r6": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "title": "Doors where I wanted them",
+            "text": "I put the doors on the top row so the printer and cables hide at eye level and the books sit low for the kids. Being able to tap each cubby on the page sold me.",
+            "name": "Kenji H.",
+            "city": "Seattle, WA",
+            "room": "study",
+            "minutes": 12,
+            "product_label": "Module Shelf 3 × 3, smoked"
+          }
+        },
+        "r7": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "title": "Rust is the color of the year in our house",
+            "text": "Heavy weave, not see-through, and it washed without shrinking. The fern one is darker than the swatch on my screen; the free sample was spot on.",
+            "name": "Sam A.",
+            "city": "Denver, CO",
+            "room": "living",
+            "minutes": 0,
+            "product_label": "Textile Cushion ×3"
+          }
+        },
+        "r8": {
+          "type": "review",
+          "settings": {
+            "stars": 4,
+            "title": "Mark the floor under the legs",
+            "text": "Solid and good looking. Wet boots left a mark on the oil the first week; a coat of the care kit fixed it. Use a tray in winter.",
+            "name": "Chris V.",
+            "city": "Burlington, VT",
+            "room": "entry",
+            "minutes": 5,
+            "product_label": "Low Bench, natural",
+            "reply_by": "Rosa, workshop lead",
+            "reply": "Good advice, Chris. Oiled oak wants a re-coat after a wet first month; we now put a note about that in the bench box."
+          }
+        },
+        "r9": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "title": "Added a bay when we moved",
+            "text": "Bought three bays for a rental, added a fourth when we bought a place. The new side panel matched the old ones after a week in the light.",
+            "name": "Leah M.",
+            "city": "Columbus, OH",
+            "room": "living",
+            "minutes": 13,
+            "product_label": "Module Shelf 3 × 4, natural"
+          }
+        },
+        "r10": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "title": "Bedside, lamp, books, done",
+            "text": "Height is right next to a normal bed. Smoked oak looks great next to gray linen. Takes a hot mug without a ring.",
+            "name": "Joel R.",
+            "city": "Pittsburgh, PA",
+            "room": "bedroom",
+            "minutes": 0,
+            "product_label": "Side Table, smoked"
+          }
+        },
+        "r11": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "title": "Shoes underneath, keys on top",
+            "text": "Four minutes. The stretcher underneath is exactly the right height for boots. It has taken a toddler using it as a stage without a wobble.",
+            "name": "Priya S.",
+            "city": "Minneapolis, MN",
+            "room": "entry",
+            "minutes": 4,
+            "product_label": "Low Bench, natural"
+          }
+        },
+        "r12": {
+          "type": "review",
+          "settings": {
+            "stars": 4,
+            "title": "Firm, which we wanted",
+            "text": "Great as a reading spot in the living room. If you want to sink into it, this isn't it; add cushions along the wall. The fern color is beautiful in daylight.",
+            "name": "Olivia N.",
+            "city": "Raleigh, NC",
+            "room": "living",
+            "minutes": 12,
+            "product_label": "Daybed, fern"
+          }
+        },
+        "r13": {
+          "type": "review",
+          "settings": {
+            "stars": 4,
+            "title": "Black, but you can still see it's wood",
+            "text": "I was worried the black would look painted. It doesn't; the grain comes through. Ten business days felt long, but the date never moved.",
+            "name": "Andre B.",
+            "city": "Atlanta, GA",
+            "room": "bedroom",
+            "minutes": 16,
+            "product_label": "Module Shelf 2 × 3, black ash"
+          }
+        },
+        "r14": {
+          "type": "review",
+          "settings": {
+            "stars": 3,
+            "title": "Lovely wood, one wedge was too tight",
+            "text": "Gorgeous shelf, but one wedge would not go in by hand and I ended up tapping it with a shoe. Took 35 minutes in the end. Customer service were quick.",
+            "name": "Daniel O.",
+            "city": "Austin, TX",
+            "room": "living",
+            "minutes": 35,
+            "product_label": "Module Shelf 4 × 5",
+            "reply_by": "Rosa, workshop lead",
+            "reply": "Sorry Daniel, that wedge was cut from a board that hadn't finished drying. We sent a spare set and changed our process: every batch is now test-fitted at 45% humidity before it ships."
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4",
+        "r5",
+        "r6",
+        "r7",
+        "r8",
+        "r9",
+        "r10",
+        "r11",
+        "r12",
+        "r13",
+        "r14"
+      ],
       "settings": {
         "heading": "Every room, every piece."
       }

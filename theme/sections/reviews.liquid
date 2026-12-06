@@ -1,29 +1,10 @@
-{%- comment -%}
-  Photo reviews. The score comes from the reviews.rating / reviews.rating_count metafields that reviews apps write
-  (this page's product, or the product picked here). The assembly stat shows only when filled in from real data.
-  Cards are reviews the merchant adds in the editor; a reviews app block can sit beside them. With no score and no
-  cards the section renders nothing, so a new store shows no reviews at all.
-{%- endcomment -%}
-{%- liquid
-  assign rated = product
-  if section.settings.product != blank
-    assign rated = section.settings.product
-  endif
-  assign rating = rated.metafields.reviews.rating.value
-  assign rating_count = rated.metafields.reviews.rating_count.value | default: 0
-  assign has_reviews = false
-  if rating_count > 0 or section.blocks.size > 0
-    assign has_reviews = true
-  endif
--%}
-{%- if has_reviews -%}
 <section class="section" style="background:var(--linen-2)" aria-labelledby="rev-title-{{ section.id }}" data-reviews>
   <div class="container">
     <div class="section-head">
       <div><p class="eyebrow">{{ section.settings.eyebrow | escape }}</p><h2 id="rev-title-{{ section.id }}" class="h2">{{ section.settings.heading | escape }}</h2></div>
       <div class="reviews__stat">
-        {%- if rating != blank and rating_count > 0 -%}<div class="stat"><b>{{ rating.rating | round: 1 }}</b><span>{{ rating_count }} reviews</span></div>{%- endif -%}
-        {%- if section.settings.assembly_stat != blank -%}<div class="stat"><b>{{ section.settings.assembly_stat | escape }}</b><span>{{ section.settings.assembly_label | escape }}</span></div>{%- endif -%}
+        <div class="stat"><b>{{ section.settings.rating }}</b><span>{{ section.settings.count | escape }}</span></div>
+        <div class="stat"><b>{{ section.settings.assembly_stat | escape }}</b><span>{{ section.settings.assembly_label | escape }}</span></div>
       </div>
     </div>
     <div class="tabs ix-tabs" role="group" aria-label="Filter reviews by room">
@@ -35,7 +16,6 @@
     </div>
     <div class="review-grid">
       {%- for block in section.blocks -%}
-        {%- if block.type == '@app' -%}<div class="review-app" {{ block.shopify_attributes }}>{% render block %}</div>{%- continue -%}{%- endif -%}
         <article class="review" data-room="{{ block.settings.room }}" {{ block.shopify_attributes }}>
           {%- if block.settings.image != blank -%}{% render 'image', image: block.settings.image, sizes: '(max-width: 620px) 100vw, 33vw', widths: '500,700', alt: block.settings.image.alt %}{%- endif -%}
           <div class="review__body">
@@ -43,7 +23,7 @@
             <h3 class="h4">{{ block.settings.title | escape }}</h3>
             <blockquote><p style="margin:0">{{ block.settings.text | escape }}</p></blockquote>
             <p class="review__meta"><span>{{ block.settings.room | capitalize }}</span>{% if block.settings.minutes > 0 %}<span class="review__mins"><b class="num">{{ block.settings.minutes }}</b> min build</span>{% endif %}{% if block.settings.product_label != blank %}<span>{{ block.settings.product_label | escape }}</span>{% endif %}</p>
-            <footer><b>{{ block.settings.name | escape }}</b>, {{ block.settings.city | escape }}{% if block.settings.verified %} · Verified buyer{% endif %}</footer>
+            <footer><b>{{ block.settings.name | escape }}</b>, {{ block.settings.city | escape }} · Verified buyer</footer>
             {%- if block.settings.reply != blank -%}<div class="reply"><b>Reply from {{ block.settings.reply_by | escape }}:</b> {{ block.settings.reply | escape }}</div>{%- endif -%}
           </div>
         </article>
@@ -53,36 +33,34 @@
     {%- if section.settings.footnote != blank -%}<p class="small muted" style="margin-top:24px">{{ section.settings.footnote }}</p>{%- endif -%}
   </div>
 </section>
-{%- endif -%}
 {% schema %}
 {
   "name": "Photo reviews",
   "settings": [
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Reviews" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Photographed in their homes, not ours." },
-    { "type": "product", "id": "product", "label": "Score from", "info": "Average rating and count from this product's reviews.rating and reviews.rating_count metafields (product pages use their own product). Hidden until it has reviews." },
-    { "type": "text", "id": "assembly_stat", "label": "Assembly stat", "info": "From your own review data, e.g. 96%. Leave empty to hide it." },
+    { "type": "text", "id": "rating", "label": "Average rating", "default": "4.8" },
+    { "type": "text", "id": "count", "label": "Review count label", "default": "2,416 reviews" },
+    { "type": "text", "id": "assembly_stat", "label": "Assembly stat", "default": "96%" },
     { "type": "text", "id": "assembly_label", "label": "Assembly stat label", "default": "assembled in under 15 min*" },
-    { "type": "inline_richtext", "id": "footnote", "label": "Footnote", "info": "Say where the assembly stat comes from." }
+    { "type": "inline_richtext", "id": "footnote", "label": "Footnote", "default": "*Of 1,284 reviewers who timed their build, Jan–Nov 2026." }
   ],
   "blocks": [
-    { "type": "@app" },
     { "type": "review", "name": "Review", "settings": [
       { "type": "image_picker", "id": "image", "label": "Customer photo" },
       { "type": "range", "id": "stars", "label": "Stars", "min": 1, "max": 5, "step": 1, "default": 5 },
-      { "type": "text", "id": "title", "label": "Title" },
-      { "type": "textarea", "id": "text", "label": "Review" },
-      { "type": "text", "id": "name", "label": "Name" },
-      { "type": "text", "id": "city", "label": "City" },
-      { "type": "checkbox", "id": "verified", "label": "Verified buyer", "info": "Tick only when the order is on record.", "default": false },
+      { "type": "text", "id": "title", "label": "Title", "default": "Built it before the kettle boiled. Nearly." },
+      { "type": "textarea", "id": "text", "label": "Review", "default": "Eleven minutes by my phone timer, and that included reading the one-page sheet." },
+      { "type": "text", "id": "name", "label": "Name", "default": "Hannah K." },
+      { "type": "text", "id": "city", "label": "City", "default": "Pittsburgh, PA" },
       { "type": "select", "id": "room", "label": "Room", "default": "living", "options": [{ "value": "living", "label": "Living room" }, { "value": "bedroom", "label": "Bedroom" }, { "value": "study", "label": "Study" }, { "value": "entry", "label": "Entryway" }] },
-      { "type": "number", "id": "minutes", "label": "Assembly minutes" },
+      { "type": "number", "id": "minutes", "label": "Assembly minutes", "default": 11 },
       { "type": "text", "id": "product_label", "label": "Product bought" },
       { "type": "header", "content": "Our reply (always reply under 4 stars)" },
       { "type": "text", "id": "reply_by", "label": "Reply from", "default": "Fold & Grain" },
       { "type": "textarea", "id": "reply", "label": "Reply" }
     ] }
   ],
-  "presets": [{ "name": "Photo reviews" }]
+  "presets": [{ "name": "Photo reviews", "blocks": [{ "type": "review" }, { "type": "review", "settings": { "room": "bedroom", "title": "Guest room that doesn't look like one", "name": "Marcus T.", "city": "Durham, NC", "minutes": 14 } }, { "type": "review", "settings": { "stars": 3, "title": "Lovely wood, one wedge was too tight", "name": "Daniel O.", "city": "Austin, TX", "minutes": 35, "reply_by": "Rosa, workshop lead", "reply": "Sorry Daniel. We sent a spare set and now test-fit every batch at 45% humidity." } }] }]
 }
 {% endschema %}

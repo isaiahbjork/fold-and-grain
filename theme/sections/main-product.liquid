@@ -13,17 +13,9 @@
     endif
   endfor
   assign badge = ''
-  assign allowed = settings.badge_names | downcase | split: ','
   for tag in product.tags
     if tag contains 'badge:'
-      assign name = tag | remove_first: 'badge:'
-      assign key = name | downcase | strip
-      for a in allowed
-        assign a_key = a | strip
-        if a_key == key
-          assign badge = name
-        endif
-      endfor
+      assign badge = tag | remove_first: 'badge:'
     endif
   endfor
 -%}

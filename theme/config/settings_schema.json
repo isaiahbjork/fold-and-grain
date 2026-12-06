@@ -347,18 +347,6 @@
     ]
   },
   {
-    "name": "Badges",
-    "settings": [
-      {
-        "type": "text",
-        "id": "badge_names",
-        "label": "Badges shown from badge: tags",
-        "default": "Back in stock, New",
-        "info": "Comma-separated. A product tagged badge:Bestseller shows the badge only if Bestseller is on this list, so add it once sales back it up."
-      }
-    ]
-  },
-  {
     "name": "Search & social",
     "settings": [
       {
