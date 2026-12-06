@@ -58,7 +58,7 @@ const footer = () => `<footer class="site-footer">
 <div><h2>Help</h2><ul><li><a href="materials.html#care">Care guides</a></li><li><a href="module-shelf.html#faq">Assembly FAQ</a></li><li><a href="reviews.html">Reviews</a></li><li><a href="trade.html">Trade program</a></li><li><a href="materials.html#delivery">Delivery &amp; returns</a></li></ul></div>
 <div><h2>Showrooms</h2>${SHOWROOMS.map((s) => `<address style="margin-bottom:16px"><b style="color:#fff;font-weight:500">${s.city}</b><br>${s.street}<br>${s.hours.join('<br>')}</address>`).join('')}</div>
 </div>
-<div class="footer-base"><span>© 2026 Fold &amp; Grain Furniture Co., Grand Rapids, MI.</span><span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span></div>
+<div class="footer-base"><span>© 2026 Fold &amp; Grain Furniture Co., Grand Rapids, MI. Names, reviews and figures on this site are illustrative.</span><span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span></div>
 </div>
 </footer>`;
 
