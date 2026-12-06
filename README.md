@@ -35,7 +35,7 @@ A custom Shopify Online Store 2.0 theme and storefront for modular solid-oak fur
 |---|---|
 | `theme/` | The Shopify theme: sections with schemas and blocks, JSON templates, snippets (including generated SVG), settings, and assets with the configurator bundle, textures and GLBs |
 | `storefront/` | The Vite source shared by the theme and the GitHub Pages storefront. `src/three/` and `src/configurator/` hold the 3D stage and the configurator, `src/commerce/` holds the cart rules shared with the theme, and `scripts/` generates the catalog and pages |
-| `tools/` | Theme assembly, renders and posters captured from the live 3D stage, the image pipeline, the store setup script, and QA scripts for overflow and the upsell flow |
+| `tools/` | Theme assembly, renders and posters captured from the live 3D stage, the image pipeline, the store setup script, the pre-launch sample clean-up (`clear_sample_content.py`), and QA scripts for overflow and the upsell flow |
 | `products.csv` | The Shopify product import: 11 products and 57 variants |
 | `docs/shopify-store.md` | How the live store is set up: products, collections, pages, menus, discounts and delivery |
 
@@ -61,6 +61,17 @@ Lighthouse 12.8, mobile, on the live storefront (measured 2026-12-06):
 |---|---|---|---|---|---|---|---|
 | Home (median of 3) | 100 | 100 | 100 | 100 | 1.4 s | 0 ms | 0 |
 | Configurator (Module Shelf) | 100 | 100 | 100 | 100 | 1.2 s | 30 ms | 0 |
+
+## Before you launch
+
+This store is set up as a showcase, so it ships with sample reviews, ratings, badges and other sample proof, marked illustrative in the footer. One command clears them before a real store opens:
+
+```bash
+python3 tools/clear_sample_content.py                                          # dry run: lists everything it would remove
+python3 tools/clear_sample_content.py --push --store your-shop.myshopify.com   # clean the templates, clear the sample store data, push
+```
+
+It hides the sample photo reviews on the home, product, Module Shelf and Reviews pages, blanks the hero's "4.8 / 2,416 / 96% assembled" line, and with `--store` removes the `badge:Bestseller` tag and rewrites the Reviews page intro without the sample count. `theme/` is left as it is: the cleaned copy goes to `build/theme-clean/`, and sections are hidden rather than deleted, so the store's own reviews app or real testimonials can take their place in the theme editor.
 
 ## Run locally
 
