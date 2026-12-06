@@ -5,6 +5,7 @@ A custom Shopify Online Store 2.0 theme and storefront for modular solid-oak fur
 ![The configurator: adding a bay and a level, switching from natural to smoked to black-stained oak, turning the shelf, and tapping a cubby to add a door](docs/scroll.gif)
 
 **Live site:** https://isaiahbjork.github.io/fold-and-grain/ · [configurator](https://isaiahbjork.github.io/fold-and-grain/module-shelf.html)
+
 **Live Shopify store:** https://fold-and-grain-demo.myshopify.com (password: maiyia) · test payments: card number 1, any future expiry, any CVC
 
 ## What's inside
@@ -14,8 +15,8 @@ A custom Shopify Online Store 2.0 theme and storefront for modular solid-oak fur
 - **View in your room.** The shelf, exactly as configured, is exported to a GLB in the browser and opened in `<model-viewer>`: AR Quick Look on iOS, Scene Viewer on Android, and a QR code on desktop that opens the same build on a phone.
 - **A to-scale drawing.** The front elevation shows every door and drawer where you put it, beside a 69 in figure, with a plan view for depth. Units switch between inches and centimetres.
 - **Named builds.** The Alcove, The Wall Unit, The Credenza and The Library are rendered by the configurator itself (`tools/presets.mjs`), and each opens with its build loaded.
-- **A clean, homely store around it.** Shop-the-room spreads with hotspots, an assembly story drawn as a scroll-pinned exploded isometric in SVG, product galleries where every finish swaps to its own photo, and reviews that belong to their product.
-- **A calm cart.** A configured shelf shows a snapshot of the shelf as you built it, the shelf and its add-ons go in as one bundle, and one bar tracks progress to free white-glove delivery. The drawer scrolls on its own and locks the page behind it.
+- **The store around it.** Shop-the-room spreads with hotspots, an assembly story drawn as a scroll-pinned exploded isometric in SVG, product galleries where every finish swaps to its own photo, and reviews that belong to their product.
+- **The cart.** A configured shelf shows a snapshot of the shelf as you built it, the shelf and its add-ons go in as one bundle, and one bar tracks progress to free white-glove delivery. The drawer scrolls on its own and locks the page behind it.
 
 ## Screens
 
@@ -75,3 +76,5 @@ On a store: `shopify theme dev --path theme --store <store>`. `docs/shopify-stor
 ## Credits
 
 The product, room and detail photos were generated in Google Flow from the project's own three.js renders, so every piece keeps its exact design. The 3D models and the wood shader are procedural three.js. Cabinet Grotesk, Satoshi and Sentient are from Fontshare (ITF Free Font License). See [CREDITS.md](CREDITS.md).
+
+Designed and built by [Isaiah Bjorklund](https://isaiahbjork.com).

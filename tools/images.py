@@ -45,7 +45,7 @@ def main():
         emit(im, n, [1000, 600], q=62)
         im.resize((1600, 1600), Image.LANCZOS).save(f'{CSV}/{n}.jpg', quality=84)
     emit(o('oak-macro'), 'oak-macro', [900, 600], q=60)
-    # round 4: the side table's own crop of the guest room, the showroom, the materials flat-lay
+    # the side table's own crop of the guest room, the showroom, the materials flat-lay
     side = o('room-bedroom-side'); emit(side, 'room-bedroom-side', [1600, 900]); side.resize((1600, round(1600 * side.height / side.width)), Image.LANCZOS).save(f'{CSV}/room-bedroom-side.jpg', quality=86)
     for n in ['showroom', 'flatlay']: emit(o(n), n, [1600, 900], q=58)
     for i in (1, 2, 3):  # customer photos
