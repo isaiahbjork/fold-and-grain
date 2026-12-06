@@ -1,0 +1,12 @@
+{
+  "sections": {
+    "main": { "type": "main-collection", "blocks": {
+      "living": { "type": "room", "settings": { "handle": "living", "label": "Living room" } },
+      "bedroom": { "type": "room", "settings": { "handle": "bedroom", "label": "Bedroom" } },
+      "study": { "type": "room", "settings": { "handle": "study", "label": "Study" } },
+      "entry": { "type": "room", "settings": { "handle": "entry", "label": "Entryway" } }
+    }, "block_order": ["living", "bedroom", "study", "entry"] },
+    "trade": { "type": "trade-band", "settings": { "button_link": "/pages/trade" } }
+  },
+  "order": ["main", "trade"]
+}

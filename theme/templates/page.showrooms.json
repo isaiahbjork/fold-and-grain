@@ -1,0 +1,18 @@
+{
+  "sections": {
+    "main": { "type": "main-page", "settings": {} },
+    "rooms": { "type": "showrooms", "blocks": {
+      "gr": { "type": "showroom", "settings": { "city": "Grand Rapids, MI", "address": "412 Ionia Ave SW, Grand Rapids, MI 49503", "hours": "Tue–Sat 10 am–6 pm\nSun 11 am–4 pm", "phone": "(616) 555-0137", "note": "The workshop is through the back door." } },
+      "bk": { "type": "showroom", "settings": { "city": "Brooklyn, NY", "address": "88 Commerce St, Brooklyn, NY 11231", "hours": "Wed–Sun 11 am–7 pm", "phone": "(718) 555-0164", "note": "Every finish and fabric, and a daybed you may nap on." } }
+    }, "block_order": ["gr", "bk"] },
+    "book": { "type": "contact-form", "settings": { "heading": "Book a 30-minute visit", "form_name": "Showroom visit", "button": "Book the visit", "success": "Booked. We'll email a confirmation and a reminder the day before." },
+      "blocks": {
+        "where": { "type": "select", "settings": { "label": "Showroom", "options": "Grand Rapids, MI\nBrooklyn, NY", "required": true } },
+        "date": { "type": "text", "settings": { "label": "Date", "input_type": "date", "required": true } },
+        "name": { "type": "text", "settings": { "label": "Name", "autocomplete": "name", "required": true } },
+        "email": { "type": "text", "settings": { "label": "Email", "input_type": "email", "autocomplete": "email", "required": true, "hint": "For the confirmation and a reminder." } }
+      },
+      "block_order": ["where", "date", "name", "email"] }
+  },
+  "order": ["main", "rooms", "book"]
+}

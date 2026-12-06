@@ -1,0 +1,18 @@
+<section class="trade-band section--tight" aria-labelledby="trade-title-{{ section.id }}">
+  <div class="container">
+    <h2 id="trade-title-{{ section.id }}" class="h2">{{ section.settings.heading | escape }}</h2>
+    <div class="side"><p>{{ section.settings.text }}</p>{%- if section.settings.button_label != blank -%}<a class="btn btn--light" href="{{ section.settings.button_link }}">{{ section.settings.button_label | escape }} {% render 'icon', name: 'arrow' %}</a>{%- endif -%}</div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Trade band",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Interior designers get 15% and a dedicated rep." },
+    { "type": "inline_richtext", "id": "text", "label": "Text", "default": "Trade pricing on every order, CAD and SketchUp files for each module, sample boxes for clients, and one person who answers the phone." },
+    { "type": "text", "id": "button_label", "label": "Button", "default": "Apply for trade" },
+    { "type": "url", "id": "button_link", "label": "Link" }
+  ],
+  "presets": [{ "name": "Trade band" }]
+}
+{% endschema %}

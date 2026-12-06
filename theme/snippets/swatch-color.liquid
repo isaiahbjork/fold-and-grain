@@ -1,0 +1,20 @@
+{%- liquid
+  assign v = value | downcase
+  case v
+    when 'natural oak'
+      assign c = '#D2A878'
+    when 'smoked oak'
+      assign c = '#6E4F39'
+    when 'black-stained ash'
+      assign c = '#2E2A27'
+    when 'oat'
+      assign c = '#C9BBA3'
+    when 'rust'
+      assign c = '#8E4528'
+    when 'fern'
+      assign c = '#4D5B38'
+    else
+      assign c = '#CCC2B4'
+  endcase
+-%}
+{%- if as_var -%}--c:{{ c }}{%- else -%}<i style="--c:{{ c }}"></i>{%- endif -%}

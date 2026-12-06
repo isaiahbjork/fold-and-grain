@@ -1,0 +1,10 @@
+{%- liquid
+  assign v = value | downcase
+  if v contains 'smoked'
+    echo 'smoked'
+  elsif v contains 'black'
+    echo 'black'
+  else
+    echo 'natural'
+  endif
+-%}

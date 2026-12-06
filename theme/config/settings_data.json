@@ -1,0 +1,40 @@
+{
+  "current": {
+    "color_linen": "#F5F1EA",
+    "color_charcoal": "#2A2826",
+    "color_oak": "#C89B6D",
+    "color_walnut": "#5B3A29",
+    "color_moss": "#6F7D4F",
+    "free_whiteglove_threshold": 1000,
+    "whiteglove_fee": 79,
+    "cutoff_hour": 14,
+    "transit_days": 4,
+    "cart_gift_options": true,
+    "lead_natural": 3,
+    "lead_smoked": 5,
+    "lead_black": 10,
+    "tier_gift_product": "oil-care-kit",
+    "assembly_product": "white-glove-assembly",
+    "care_product": "oil-care-kit",
+    "gap_products": [
+      "wall-anchor-kit",
+      "oil-care-kit",
+      "textile-cushion",
+      "side-table",
+      "low-bench"
+    ],
+    "downsell_shelf": "module-shelf",
+    "samples_product": "sample-set",
+    "preload_hero": "shopify://shop_images/fg-hero-living.webp",
+    "upsell_collection": "complete-the-room"
+  },
+  "presets": {
+    "Default": {
+      "color_linen": "#F5F1EA",
+      "color_charcoal": "#2A2826",
+      "color_oak": "#C89B6D",
+      "color_walnut": "#5B3A29",
+      "color_moss": "#6F7D4F"
+    }
+  }
+}

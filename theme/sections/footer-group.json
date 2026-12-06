@@ -1,0 +1,42 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "shop": {
+          "type": "menu",
+          "settings": {
+            "heading": "Shop",
+            "menu": "footer-shop"
+          }
+        },
+        "help": {
+          "type": "menu",
+          "settings": {
+            "heading": "Help",
+            "menu": "footer"
+          }
+        },
+        "rooms": {
+          "type": "showrooms",
+          "settings": {
+            "heading": "Showrooms"
+          }
+        }
+      },
+      "block_order": [
+        "shop",
+        "help",
+        "rooms"
+      ],
+      "settings": {
+        "legal": "footer-legal"
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

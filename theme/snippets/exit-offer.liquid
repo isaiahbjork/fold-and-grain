@@ -1,0 +1,15 @@
+{%- comment -%}
+  Exit-intent offer: desktop only, once per session, on product pages and the open cart (theme.js decides).
+  Native <dialog>, so Esc closes it and focus returns. Copy lives in theme settings > Upsells & offers.
+{%- endcomment -%}
+<dialog class="exit" data-exit aria-labelledby="exit-t" aria-describedby="exit-d">
+  <div class="exit__chips" aria-hidden="true">
+    <span style="background:url({{ 'oak-natural.jpg' | asset_url }}) center / 420% auto"></span><span style="background:url({{ 'oak-smoked.jpg' | asset_url }}) center / 420% auto"></span><span style="background:url({{ 'oak-black.jpg' | asset_url }}) center / 420% auto"></span>
+  </div>
+  <div class="exit__body">
+    <h2 class="h3" id="exit-t">{{ settings.exit_heading | escape }}</h2>
+    <p id="exit-d">{{ settings.exit_text | escape }}</p>
+    <div class="exit__btns"><button class="btn" type="button" data-exit-accept>{{ settings.exit_button | escape }}</button><button class="link" type="button" data-exit-close>No thanks</button></div>
+  </div>
+  <button class="icon-btn exit__x" type="button" data-exit-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
+</dialog>

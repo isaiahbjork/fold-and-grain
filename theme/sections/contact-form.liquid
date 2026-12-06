@@ -1,0 +1,51 @@
+{%- comment -%} Trade applications and showroom bookings: a Shopify contact form whose fields are blocks. {%- endcomment -%}
+<section class="section--tight"><div class="container split">
+  <div>
+    <h2 class="h2">{{ section.settings.heading | escape }}</h2>
+    {%- if section.settings.text != blank -%}<div class="lede" style="margin-top:16px">{{ section.settings.text }}</div>{%- endif -%}
+  </div>
+  {%- form 'contact', id: section.id, class: 'form-grid', novalidate: 'novalidate' -%}
+    <input type="hidden" name="contact[form]" value="{{ section.settings.form_name | escape }}">
+    {%- if form.posted_successfully? -%}<p class="notice notice--ok full" role="status">{{ section.settings.success | escape }}</p>{%- endif -%}
+    {%- if form.errors -%}<div class="notice full" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+    <p class="small muted full" style="margin:0">Fields marked <span class="req">required</span> are needed. Everything else is optional.</p>
+    {%- for block in section.blocks -%}
+      {%- assign fid = 'f-' | append: block.id -%}
+      <div class="field{% if block.settings.full %} full{% endif %}" {{ block.shopify_attributes }}>
+        <label for="{{ fid }}">{{ block.settings.label | escape }} {% if block.settings.required %}<span class="req">required</span>{% else %}<span class="opt">optional</span>{% endif %}</label>
+        {%- case block.type -%}
+          {%- when 'text' -%}<input id="{{ fid }}" type="{{ block.settings.input_type }}" name="contact[{{ block.settings.label | escape }}]" autocomplete="{{ block.settings.autocomplete }}"{% if block.settings.required %} required aria-required="true"{% endif %}{% if block.settings.hint != blank %} aria-describedby="{{ fid }}-h"{% endif %}>
+          {%- when 'textarea' -%}<textarea id="{{ fid }}" name="contact[{{ block.settings.label | escape }}]" rows="3"{% if block.settings.required %} required{% endif %}></textarea>
+          {%- when 'select' -%}<select id="{{ fid }}" name="contact[{{ block.settings.label | escape }}]"{% if block.settings.required %} required{% endif %}><option value="">Choose one</option>{%- assign opts = block.settings.options | newline_to_br | split: '<br />' -%}{%- for o in opts -%}<option>{{ o | strip | escape }}</option>{%- endfor -%}</select>
+        {%- endcase -%}
+        {%- if block.settings.hint != blank -%}<span class="hint" id="{{ fid }}-h">{{ block.settings.hint | escape }}</span>{%- endif -%}
+      </div>
+    {%- endfor -%}
+    <div class="full"><button class="btn" type="submit">{{ section.settings.button | escape }}</button></div>
+  {%- endform -%}
+</div></section>
+{% schema %}
+{
+  "name": "Contact form",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Apply in two minutes" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "form_name", "label": "Form name (shows in the email)", "default": "Trade application" },
+    { "type": "text", "id": "button", "label": "Button", "default": "Send application" },
+    { "type": "text", "id": "success", "label": "Success message", "default": "Thanks, that's with us. Your rep will email within two working days." }
+  ],
+  "blocks": [
+    { "type": "text", "name": "Text field", "settings": [
+      { "type": "text", "id": "label", "label": "Label", "default": "Full name" },
+      { "type": "select", "id": "input_type", "label": "Type", "default": "text", "options": [{ "value": "text", "label": "Text" }, { "value": "email", "label": "Email" }, { "value": "tel", "label": "Phone" }, { "value": "url", "label": "Website" }, { "value": "date", "label": "Date" }] },
+      { "type": "text", "id": "autocomplete", "label": "Autocomplete token", "default": "off" },
+      { "type": "checkbox", "id": "required", "label": "Required", "default": true },
+      { "type": "checkbox", "id": "full", "label": "Full width", "default": false },
+      { "type": "text", "id": "hint", "label": "Hint (why we ask)" }
+    ] },
+    { "type": "textarea", "name": "Long text", "settings": [{ "type": "text", "id": "label", "label": "Label", "default": "Current project" }, { "type": "checkbox", "id": "required", "label": "Required", "default": false }, { "type": "checkbox", "id": "full", "label": "Full width", "default": true }, { "type": "text", "id": "hint", "label": "Hint" }] },
+    { "type": "select", "name": "Dropdown", "settings": [{ "type": "text", "id": "label", "label": "Label", "default": "Type of practice" }, { "type": "textarea", "id": "options", "label": "Options (one per line)", "default": "Residential interiors\nHospitality\nArchitecture" }, { "type": "checkbox", "id": "required", "label": "Required", "default": true }, { "type": "checkbox", "id": "full", "label": "Full width", "default": false }, { "type": "text", "id": "hint", "label": "Hint" }] }
+  ],
+  "presets": [{ "name": "Contact form" }]
+}
+{% endschema %}

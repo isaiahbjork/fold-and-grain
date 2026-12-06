@@ -1,0 +1,73 @@
+{
+  "sections": {
+    "rooms": {
+      "type": "shop-the-room",
+      "blocks": {
+        "living": {
+          "type": "room",
+          "settings": {
+            "title": "Living room",
+            "product_1": "module-shelf",
+            "x_1": 72,
+            "y_1": 58,
+            "product_2": "side-table",
+            "x_2": 93,
+            "y_2": 76,
+            "image": "shopify://shop_images/fg-room-living.webp",
+            "caption": "Natural oak, 3 × 4 shelf"
+          }
+        },
+        "bedroom": {
+          "type": "room",
+          "settings": {
+            "title": "Guest room",
+            "product_1": "daybed",
+            "x_1": 50,
+            "y_1": 63,
+            "image": "shopify://shop_images/fg-room-bedroom.webp",
+            "caption": "Daybed in oat, 2 × 3 shelf",
+            "product_2": "textile-cushion",
+            "x_2": 38,
+            "y_2": 47,
+            "product_3": "side-table",
+            "x_3": 79,
+            "y_3": 62
+          }
+        },
+        "study": {
+          "type": "room",
+          "settings": {
+            "title": "Study",
+            "image": "shopify://shop_images/fg-room-study.webp",
+            "caption": "Smoked oak, 3 × 3 credenza",
+            "product_1": "module-shelf",
+            "x_1": 62,
+            "y_1": 52,
+            "product_2": "low-bench",
+            "x_2": 22,
+            "y_2": 73,
+            "product_3": "textile-cushion",
+            "x_3": 15,
+            "y_3": 59
+          }
+        }
+      },
+      "block_order": [
+        "living",
+        "bedroom",
+        "study"
+      ],
+      "settings": {
+        "text": ""
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "rooms"
+  ]
+}

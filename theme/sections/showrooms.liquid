@@ -1,0 +1,22 @@
+<section class="section--tight"><div class="container" style="display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+  {%- for block in section.blocks -%}
+    <article class="showroom" {{ block.shopify_attributes }}>
+      <h2 class="h3">{{ block.settings.city | escape }}</h2>
+      {%- if block.settings.note != blank -%}<p class="muted" style="margin:0">{{ block.settings.note | escape }}</p>{%- endif -%}
+      <dl><dt>Address</dt><dd>{{ block.settings.address | escape }}</dd><dt>Hours</dt><dd>{{ block.settings.hours | newline_to_br }}</dd><dt>Phone</dt><dd><a href="tel:{{ block.settings.phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-' }}">{{ block.settings.phone | escape }}</a></dd></dl>
+    </article>
+  {%- endfor -%}
+</div></section>
+{% schema %}
+{
+  "name": "Showrooms",
+  "blocks": [{ "type": "showroom", "name": "Showroom", "settings": [
+    { "type": "text", "id": "city", "label": "City", "default": "Grand Rapids, MI" },
+    { "type": "text", "id": "address", "label": "Address", "default": "412 Ionia Ave SW, Grand Rapids, MI 49503" },
+    { "type": "textarea", "id": "hours", "label": "Hours", "default": "Tue–Sat 10 am–6 pm\nSun 11 am–4 pm" },
+    { "type": "text", "id": "phone", "label": "Phone", "default": "(616) 555-0137" },
+    { "type": "text", "id": "note", "label": "Note" }
+  ] }],
+  "presets": [{ "name": "Showrooms", "blocks": [{ "type": "showroom" }, { "type": "showroom", "settings": { "city": "Brooklyn, NY", "address": "88 Commerce St, Brooklyn, NY 11231", "hours": "Wed–Sun 11 am–7 pm", "phone": "(718) 555-0164" } }] }]
+}
+{% endschema %}

@@ -1,0 +1,162 @@
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+  assign is_config = false
+  if product.tags contains 'configurator'
+    assign is_config = true
+  endif
+  assign finish_key = 'natural'
+  for option in product.options_with_values
+    if option.name == 'Finish'
+      capture finish_key
+        render 'fg-finish-key', value: option.selected_value
+      endcapture
+    endif
+  endfor
+  assign badge = ''
+  for tag in product.tags
+    if tag contains 'badge:'
+      assign badge = tag | remove_first: 'badge:'
+    endif
+  endfor
+-%}
+<div class="container">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a> / {% if collection %}<a href="{{ collection.url }}">{{ collection.title | escape }}</a> / {% endif %}<span aria-current="page">{{ product.title | escape }}</span></nav>
+</div>
+{%- if is_config -%}
+  <div class="container" style="padding:20px 0 8px">
+    {%- if badge != '' -%}<p class="badge-inline">{{ badge | escape }}</p>{%- endif -%}
+    <h1 class="h1" style="font-size:clamp(2.5rem,5vw,4.5rem)">{{ product.title | escape }}</h1>
+    {%- render 'rating', product: product -%}
+    {%- if product.metafields.fold.tagline != blank -%}<p class="lede" style="margin-top:10px">{{ product.metafields.fold.tagline }}</p>{%- endif -%}
+  </div>
+  <section class="config section--tight" style="background:var(--linen)" aria-label="Configurator"><div class="container">
+    {% render 'configurator', product: product, door_product: section.settings.door_product, drawer_product: section.settings.drawer_product, id: 'pdp-cfg' %}
+  </div></section>
+  <div class="container section--tight split">
+    <div><h2 class="h2">Assembly, delivery, the trial.</h2><div style="margin-top:20px">{% render 'joint-detail' %}</div></div>
+    <div>
+    {%- for block in section.blocks -%}
+      {%- case block.type -%}
+        {%- when 'faq' -%}<div class="faq" {{ block.shopify_attributes }}><details><summary>{{ block.settings.question | escape }}</summary><div class="muted">{{ block.settings.answer }}</div></details></div>
+        {%- when 'description' -%}<div class="small muted" {{ block.shopify_attributes }}>{{ product.description }}</div>
+      {%- endcase -%}
+    {%- endfor -%}
+    </div>
+  </div>
+{%- else -%}
+  <div class="container"><div class="pdp" data-product-shopify>
+    {%- liquid
+      assign variant_media_ids = ''
+      for v in product.variants
+        if v.featured_media
+          assign variant_media_ids = variant_media_ids | append: ',' | append: v.featured_media.id | append: ','
+        endif
+      endfor
+      assign lead_media = variant.featured_media | default: product.featured_media
+      assign has_3d = false
+      if product.handle == 'daybed' or product.handle == 'low-bench' or product.handle == 'side-table' or product.handle == 'textile-cushion'
+        assign has_3d = true
+      endif
+    -%}
+    <div class="gallery">
+      <div class="pmedia wide" data-media data-handle="{{ product.handle }}">
+        <div class="pmedia__photos">
+          {%- for media in product.media -%}
+            {%- assign key = ',' | append: media.id | append: ',' -%}
+            {%- if variant_media_ids contains key or media.id == lead_media.id -%}
+              {%- assign on = false -%}{%- if media.id == lead_media.id -%}{%- assign on = true -%}{%- endif -%}
+              <div class="pmedia__ph{% if on %} is-on{% endif %}" data-ph="{{ media.id }}"{% unless on %} aria-hidden="true"{% endunless %}>{% render 'image', image: media.preview_image, sizes: '(max-width: 980px) 100vw, 58vw', widths: '600,1000,1600', priority: on %}</div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+        {%- if has_3d -%}
+          <div class="pmedia__3d" data-3d-host hidden></div>
+          <div class="stage__views" role="group" aria-label="View"><button type="button" aria-pressed="true" data-pview="photo">Photo</button><button type="button" aria-pressed="false" data-pview="3d">3D</button></div>
+        {%- endif -%}
+        <p class="pmedia__cap" data-media-cap>{{ lead_media.alt | default: product.title | escape }}</p>
+      </div>
+      {%- for media in product.media -%}
+        {%- assign key = ',' | append: media.id | append: ',' -%}
+        {%- unless variant_media_ids contains key or media.id == lead_media.id -%}
+          <div class="{% if media.preview_image.aspect_ratio > 1.3 %}wide{% endif %}">{% render 'image', image: media.preview_image, sizes: '(max-width: 980px) 100vw, 58vw', widths: '600,1000,1600' %}</div>
+        {%- endunless -%}
+      {%- endfor -%}
+    </div>
+    <div class="pdp__info">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'title' -%}
+            <div {{ block.shopify_attributes }}>{%- if badge != '' -%}<p class="badge-inline">{{ badge | escape }}</p>{%- endif -%}<h1>{{ product.title | escape }}</h1>{%- if product.metafields.fold.tagline != blank -%}<p class="lede" style="margin-top:10px">{{ product.metafields.fold.tagline }}</p>{%- endif -%}{%- render 'rating', product: product -%}</div>
+          {%- when 'buy_box' -%}
+            {%- form 'product', product, data-product-form: '', novalidate: 'novalidate' -%}
+              <input type="hidden" name="id" value="{{ variant.id }}" data-variant-input>
+              {%- unless product.has_only_default_variant -%}
+                {%- for option in product.options_with_values -%}
+                  <fieldset style="border:0;padding:0;margin:0 0 18px"><legend style="font-weight:500;margin-bottom:10px">{{ option.name | escape }}</legend><div class="swatches">
+                    {%- for value in option.values -%}
+                      <label class="swatch"><input type="radio" name="option{{ forloop.parentloop.index }}" value="{{ value | escape }}"{% if option.selected_value == value %} checked{% endif %}><span class="sw"><i style="{% render 'swatch-color', value: value, as_var: true %}"></i>{{ value | escape }}</span></label>
+                    {%- endfor -%}
+                  </div></fieldset>
+                {%- endfor -%}
+              {%- endunless -%}
+              <div class="buybox">
+                <div class="buybox__price"><span class="price-big num" data-price>{{ variant.price | money }}</span></div>
+                <div class="installments">{{ form | payment_terms }}</div>
+                <div class="stock" data-stock data-finish="{{ finish_key | strip }}"><span class="dot" aria-hidden="true"></span><div><strong data-stock-title></strong><br><span data-eta aria-live="polite"></span></div></div>
+                <p class="cutoff" data-cutoff></p>
+                <p class="low-stock" data-low-stock hidden></p>
+                <div style="display:flex;gap:12px;align-items:center" data-atc-row>
+                  <div class="stepper" data-qty><button type="button" data-step="-1" aria-label="Decrease quantity">{% render 'icon', name: 'minus' %}</button><input class="visually-hidden" type="number" name="quantity" value="1" min="1" aria-label="{{ 'products.quantity' | t }}"><output aria-hidden="true">1</output><button type="button" data-step="1" aria-label="Increase quantity">{% render 'icon', name: 'plus' %}</button></div>
+                  <button class="btn" style="flex:1" type="submit"{% unless variant.available %} disabled{% endunless %}>{% if variant.available %}{{ 'products.add_to_cart' | t }}{% else %}{{ 'products.sold_out' | t }}{% endif %}</button>
+                </div>
+                {% render 'risk-row' %}
+                {%- if block.settings.samples_link and settings.samples_product != blank -%}<p class="start-small">{{ block.settings.samples_text | escape }} <button type="button" class="link" data-samples-first>{{ block.settings.samples_cta | escape }}</button></p>{%- endif -%}
+              </div>
+              <script type="application/json" data-variants>{{ product.variants | json }}</script>
+              {%- comment -%} Real scarcity only: tracked variants that stop selling at zero, at or under the threshold {%- endcomment -%}
+              <script type="application/json" data-low>{
+                {%- assign sep = '' -%}
+                {%- for v in product.variants -%}
+                  {%- if v.inventory_management == 'shopify' and v.inventory_policy == 'deny' and v.inventory_quantity > 0 and v.inventory_quantity <= settings.low_stock_threshold -%}{{ sep }}"{{ v.id }}": {{ v.inventory_quantity }}{%- assign sep = ',' -%}{%- endif -%}
+                {%- endfor -%}
+              }</script>
+            {%- endform -%}
+          {%- when 'description' -%}
+            <div class="small" style="color:var(--ink-2)" {{ block.shopify_attributes }}>{{ product.description }}</div>
+          {%- when 'in_scale' -%}
+            {%- if block.settings.image != blank -%}<figure style="margin:0" {{ block.shopify_attributes }}>{% render 'image', image: block.settings.image, sizes: '40vw', widths: '600,1000' %}<figcaption class="small muted">{{ block.settings.caption | escape }}</figcaption></figure>{%- endif -%}
+          {%- when 'faq' -%}
+            <div class="faq" {{ block.shopify_attributes }}><details><summary>{{ block.settings.question | escape }}</summary><div class="muted">{{ block.settings.answer }}</div></details></div>
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+  </div></div>
+  <div class="sticky-buy sticky-buy--pdp" data-sticky-pdp aria-hidden="true"><div><b class="num" data-sticky-price>{{ variant.price | money }}</b><small>{{ product.title | escape }}</small></div><button class="btn btn--sm" type="button" tabindex="-1" data-sticky-add>{{ 'products.add_to_cart' | t }}</button></div>
+{%- endif -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org", "@type": "Product", "name": {{ product.title | json }}, "description": {{ product.description | strip_html | json }},
+  "image": {{ product.featured_image | image_url: width: 1200 | prepend: 'https:' | json }}, "brand": { "@type": "Brand", "name": {{ product.vendor | json }} },
+  "offers": { "@type": "AggregateOffer", "priceCurrency": {{ cart.currency.iso_code | json }}, "lowPrice": {{ product.price_min | divided_by: 100.0 | json }}, "highPrice": {{ product.price_max | divided_by: 100.0 | json }}, "availability": "https://schema.org/InStock" }
+}
+</script>
+{% schema %}
+{
+  "name": "Product",
+  "settings": [
+    { "type": "product", "id": "door_product", "label": "Configurator: door add-on" },
+    { "type": "product", "id": "drawer_product", "label": "Configurator: drawer add-on" }
+  ],
+  "blocks": [
+    { "type": "title", "name": "Title", "limit": 1 },
+    { "type": "buy_box", "name": "Buy box", "limit": 1, "settings": [
+      { "type": "checkbox", "id": "samples_link", "label": "Show the free samples fallback under the button", "default": true },
+      { "type": "text", "id": "samples_text", "label": "Fallback text", "default": "Not sure about the finish?" },
+      { "type": "text", "id": "samples_cta", "label": "Fallback link", "default": "Get three free samples first" }
+    ] },
+    { "type": "description", "name": "Description", "limit": 1 },
+    { "type": "in_scale", "name": "In-scale image", "settings": [{ "type": "image_picker", "id": "image", "label": "Image with a person or known object" }, { "type": "text", "id": "caption", "label": "Caption", "default": "Shown next to a 175 cm person." }] },
+    { "type": "faq", "name": "FAQ", "settings": [{ "type": "text", "id": "question", "label": "Question", "default": "Do I really need no tools?" }, { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>Really. Shelves drop into slots, and oak wedges lock them.</p>" }] }
+  ]
+}
+{% endschema %}

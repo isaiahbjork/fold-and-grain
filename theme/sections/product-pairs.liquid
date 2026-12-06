@@ -1,0 +1,44 @@
+{%- comment -%}
+  "Pairs with": curated in the editor (product list), else Shopify's complementary recommendations
+  (Search & Discovery app). theme.js fetches this same section from the recommendations endpoint.
+{%- endcomment -%}
+{%- liquid
+  assign list = section.settings.products
+  assign from_recs = false
+  if recommendations.performed and recommendations.products_count > 0
+    assign list = recommendations.products
+    assign from_recs = true
+  endif
+-%}
+<div class="container section--tight" data-pairs>
+  <section class="pairs" aria-labelledby="pairs-{{ section.id }}">
+    <h2 class="h4" id="pairs-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+    {%- if list.size > 0 or list.count > 0 -%}
+      <ul data-pairs-inner>
+        {%- for p in list limit: 3 -%}
+          {%- if p.id != product.id -%}
+            {%- assign v = p.selected_or_first_available_variant -%}
+            <li>
+              {{ p.featured_image | image_url: width: 192 | image_tag: width: 96, height: 96, loading: 'lazy', alt: '' }}
+              <div><p class="pairs__t"><a href="{{ p.url }}">{{ p.title | escape }}</a></p>{%- if p.metafields.fold.tagline != blank -%}<p class="small muted">{{ p.metafields.fold.tagline }}</p>{%- endif -%}<p class="num">{{ v.price | money }}</p></div>
+              <button class="btn btn--ghost btn--sm" type="button" data-quick-add="{{ v.id }}" aria-label="Add {{ p.title | escape }}, {{ v.price | money }}"{% unless v.available %} disabled{% endunless %}>Add</button>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    {%- elsif from_recs == false -%}
+      <ul data-pairs-rec="{{ routes.product_recommendations_url }}?product_id={{ product.id }}&limit=3&intent=complementary&section_id={{ section.id }}"></ul>
+    {%- endif -%}
+  </section>
+</div>
+{% schema %}
+{
+  "name": "Pairs with",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Pairs with" },
+    { "type": "product_list", "id": "products", "label": "Products", "limit": 3, "info": "Leave empty to use Shopify's complementary recommendations." }
+  ],
+  "presets": [{ "name": "Pairs with" }],
+  "enabled_on": { "templates": ["product"] }
+}
+{% endschema %}

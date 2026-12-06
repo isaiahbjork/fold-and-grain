@@ -1,0 +1,2440 @@
+{
+ "data": {
+  "products": {
+   "edges": [
+    {
+     "node": {
+      "id": "gid://shopify/Product/8800100",
+      "handle": "module-shelf",
+      "title": "Module Shelf",
+      "vendor": "Fold & Grain",
+      "productType": "Shelving",
+      "description": "Solid FSC-certified oak sides and shelves, 22 mm thick, joined by oak wedges you tap home by hand. No screws, no Allen key, no particleboard. Add a bay when you move somewhere bigger, take one away when you don't need it. Every bay is 60 cm wide, every level 38 cm tall, 34 cm deep. Doors and drawers hang on the same wedges and can be added later.",
+      "descriptionHtml": "<p>Solid FSC-certified oak sides and shelves, 22 mm thick, joined by oak wedges you tap home by hand. No screws, no Allen key, no particleboard. Add a bay when you move somewhere bigger, take one away when you don't need it.</p><p>Every bay is 60 cm wide, every level 38 cm tall, 34 cm deep. Doors and drawers hang on the same wedges and can be added later.</p>",
+      "tags": [
+       "room:living",
+       "room:study",
+       "room:bedroom",
+       "catalog",
+       "configurator",
+       "badge:Bestseller"
+      ],
+      "priceRange": {
+       "minVariantPrice": {
+        "amount": "390.00",
+        "currencyCode": "USD"
+       }
+      },
+      "options": [
+       {
+        "name": "Width",
+        "values": [
+         "2 bays",
+         "3 bays",
+         "4 bays"
+        ]
+       },
+       {
+        "name": "Height",
+        "values": [
+         "3 levels",
+         "4 levels",
+         "5 levels"
+        ]
+       },
+       {
+        "name": "Finish",
+        "values": [
+         "Natural oak",
+         "Smoked oak",
+         "Black-stained ash"
+        ]
+       }
+      ],
+      "images": {
+       "edges": [
+        {
+         "node": {
+          "url": "img/shelf-natural",
+          "altText": "Module Shelf in natural oak, three bays and four levels, with one door and one drawer",
+          "width": 1000,
+          "height": 1000
+         }
+        },
+        {
+         "node": {
+          "url": "img/shelf-smoked",
+          "altText": "Module Shelf in smoked oak",
+          "width": 1000,
+          "height": 1000
+         }
+        },
+        {
+         "node": {
+          "url": "img/shelf-black",
+          "altText": "Module Shelf in black-stained ash",
+          "width": 1000,
+          "height": 1000
+         }
+        },
+        {
+         "node": {
+          "url": "img/room-living",
+          "altText": "Living room with a natural oak Module Shelf, a Low Bench used as a coffee table, a Side Table and a boucle armchair",
+          "width": 1000,
+          "height": 562
+         }
+        },
+        {
+         "node": {
+          "url": "img/room-study",
+          "altText": "Study with a smoked oak Module Shelf as a credenza, an oak desk by the window and a smoked oak Low Bench",
+          "width": 1000,
+          "height": 562
+         }
+        }
+       ]
+      },
+      "variants": {
+       "edges": [
+        {
+         "node": {
+          "id": "gid://shopify/ProductVariant/4400100",
+          "image": {
+           "url": "img/shelf-natural",
+           "altText": "Module Shelf in natural oak, three bays and four levels, with one door and one drawer"
+          },
+          "sku": "FG-MS-23-NAT",
+          "title": "2 bays / 3 levels / Natural oak",
+          "availableForSale": true,
+          "quantityAvailable": null,
+          "price": {
+           "amount": "390.00",
+           "currencyCode": "USD"
+          },
+          "selectedOptions": [
+           {
+            "name": "Width",
+            "value": "2 bays"
+           },
+           {
+            "name": "Height",
+            "value": "3 levels"
+           },
+           {
+            "name": "Finish",
+            "value": "Natural oak"
+           }
+          ]
+         }
+        },
+        {
+         "node": {
+          "id": "gid://shopify/ProductVariant/4400101",
+          "image": {
+           "url": "img/shelf-smoked",
+           "altText": "Module Shelf in smoked oak"
+          },
+          "sku": "FG-MS-23-SMO",
+          "title": "2 bays / 3 levels / Smoked oak",
+          "availableForSale": true,
+          "quantityAvailable": null,
+          "price": {
+           "amount": "450.00",
+           "currencyCode": "USD"
+          },
+          "selectedOptions": [
+           {
+            "name": "Width",
+            "value": "2 bays"
+           },
+           {
+            "name": "Height",
+            "value": "3 levels"
+           },
+           {
+            "name": "Finish",
+            "value": "Smoked oak"
+           }
+          ]
+         }
+        },
+        {
+         "node": {
+          "id": "gid://shopify/ProductVariant/4400102",
+          "image": {
+           "url": "img/shelf-black",
+           "altText": "Module Shelf in black-stained ash"
+          },
+          "sku": "FG-MS-23-BLA",
+          "title": "2 bays / 3 levels / Black-stained ash",
+          "availableForSale": true,
+          "quantityAvailable": null,
+          "price": {
+           "amount": "480.00",
+           "currencyCode": "USD"
+          },
+          "selectedOptions": [
+           {
+            "name": "Width",
+            "value": "2 bays"
+           },
+           {
+            "name": "Height",
+            "value": "3 levels"
+           },
+           {
+            "name": "Finish",
+            "value": "Black-stained ash"
+           }
+          ]
+         }
+        },
+        {
+         "node": {
+          "id": "gid://shopify/ProductVariant/4400103",
+          "image": {
+           "url": "img/shelf-natural",
+           "altText": "Module Shelf in natural oak, three bays and four levels, with one door and one drawer"
+          },
+          "sku": "FG-MS-24-NAT",
+          "title": "2 bays / 4 levels / Natural oak",
+          "availableForSale": true,
+          "quantityAvailable": null,
+          "price": {
+           "amount": "455.00",
+           "currencyCode": "USD"
+          },
+          "selectedOptions": [
+           {
+            "name": "Width",
+            "value": "2 bays"
+           },
+           {
+            "name": "Height",
+            "value": "4 levels"
+           },
+           {
+            "name": "Finish",
+            "value": "Natural oak"
+           }
+          ]
+         }
+        },
+        {
+         "node": {
+          "id": "gid://shopify/ProductVariant/4400104",
+          "image": {
+           "url": "img/shelf-smoked",
+           "altText": "Module Shelf in smoked oak"
+          },
+          "sku": "FG-MS-24-SMO",
+          "title": "2 bays / 4 levels / Smoked oak",
+          "availableForSale": true,
+          "quantityAvailable": null,
+          "price": {
+           "amount": "515.00",
+           "currencyCode": "USD"
+          },
+          "selectedOptions": [
+           {
+            "name": "Width",
+            "value": "2 bays"
+           },
+           {
+            "name": "Height",
+            "value": "4 levels"
+           },
+           {
+            "name": "Finish",
+            "value": "Smoked oak"
+           }
+          ]
+         }
+        },
+        {
+         "node": {
+          "id": "gid://shopify/ProductVariant/4400105",
+          "image": {
+           "url": "img/shelf-black",
+           "altText": "Module Shelf in black-stained ash"
+          },
+          "sku": "FG-MS-24-BLA",
+          "title": "2 bays / 4 levels / Black-stained ash",
+          "availableForSale": true,
+          "quantityAvailable": null,
+          "price": {
+           "amount": "545.00",
+           "currencyCode": "USD"
+          },
+          "selectedOptions": [
+           {
+            "name": "Width",
+            "value": "2 bays"
+           },
+           {
+            "name": "Height",
+            "value": "4 levels"
+           },
+           {
+            "name": "Finish",
+            "value": "Black-stained ash"
+           }
+          ]
+         }
+        },
+        {
+         "node": {
+          "id": "gid://shopify/ProductVariant/4400106",
+          "image": {
+           "url": "img/shelf-natural",
+           "altText": "Module Shelf in natural oak, three bays and four levels, with one door and one drawer"
+          },
+          "sku": "FG-MS-25-NAT",
+          "title": "2 bays / 5 levels / Natural oak",
+          "availableForSale": true,
+          "quantityAvailable": null,
+          "price": {
+           "amount": "520.00",
+           "currencyCode": "USD"
+          },
+          "selectedOptions": [
+           {
+            "name": "Width",
+            "value": "2 bays"
+           },
+           {
+            "name": "Height",
+            "value": "5 levels"
+           },
+           {
+            "name": "Finish",
+            "value": "Natural oak"
+           }
+          ]
+         }
+        },
+        {
+         "node": {
+          "id": "gid://shopify/ProductVariant/4400107",
+          "image": {
+           "url": "img/shelf-smoked",
+           "altText": "Module Shelf in smoked oak"
+          },
+          "sku": "FG-MS-25-SMO",
+          "title": "2 bays / 5 levels / Smoked oak",
+          "availableForSale": true,
+          "quantityAvailable": null,
+          "price": {
+           "amount": "580.00",
+           "currencyCode": "USD"
+          },
+          "selectedOptions": [
+           {
+            "name": "Width",
+            "value": "2 bays"
+           },
+           {
+            "name": "Height",
+            "value": "5 levels"
+           },
+           {
+            "name": "Finish",
+            "value": "Smoked oak"
+           }
+          ]
+         }
+        },
+        {
+         "node": {
+          "id": "gid://shopify/ProductVariant/4400108",
+          "image": {
+           "url": "img/shelf-black",
+           "altText": "Module Shelf in black-stained ash"
+          },
+          "sku": "FG-MS-25-BLA",
+          "title": "2 bays / 5 levels / Black-stained ash",
+          "availableForSale": true,
+          "quantityAvailable": null,
+          "price": {
+           "amount": "610.00",
+           "currencyCode": "USD"
+          },
+          "selectedOptions": [
+           {
+            "name": "Width",
+            "value": "2 bays"
+           },
+           {
+            "name": "Height",
+            "value": "5 levels"
+           },
+           {
+            "name": "Finish",
+            "value": "Black-stained ash"
+           }
+          ]
+         }
+        },
+        {
+         "node": {
+          "id": "gid://shopify/ProductVariant/4400109",
+          "image": {
+           "url": "img/shelf-natural",
+           "altText": "Module Shelf in natural oak, three bays and four levels, with one door and one drawer"
+          },
+          "sku": "FG-MS-33-NAT",
+          "title": "3 bays / 3 levels / Natural oak",
+          "availableForSale": true,
+          "quantityAvailable": null,
+          "price": {
+           "amount": "560.00",
+           "currencyCode": "USD"
+          },
+          "selectedOptions": [
+           {
+            "name": "Width",
+            "value": "3 bays"
+           },
+           {
+            "name": "Height",
+            "value": "3 levels"
+           },
+           {
+            "name": "Finish",
+            "value": "Natural oak"
+           }
+          ]
+         }
+        },
+        {
+         "node": {
+          "id": "gid://shopify/ProductVariant/4400110",
+          "image": {
+           "url": "img/shelf-smoked",
+           "altText": "Module Shelf in smoked oak"
+          },
+          "sku": "FG-MS-33-SMO",
+          "title": "3 bays / 3 levels / Smoked oak",
+          "availableForSale": true,
+          "quantityAvailable": null,
+          "price": {
+           "amount": "650.00",
+           "currencyCode": "USD"
+          },
+          "selectedOptions": [
+           {
+            "name": "Width",
+            "value": "3 bays"
+           },
+           {
+            "name": "Height",
+            "value": "3 levels"
+           },
+           {
+            "name": "Finish",
+            "value": "Smoked oak"
+           }
+          ]
+         }
+        },
+        {
+         "node": {
+          "id": "gid://shopify/ProductVariant/4400111",
+          "image": {
+           "url": "img/shelf-black",
+           "altText": "Module Shelf in black-stained ash"
+          },
+          "sku": "FG-MS-33-BLA",
+          "title": "3 bays / 3 levels / Black-stained ash",
+          "availableForSale": true,
+          "quantityAvailable": null,
+          "price": {
+           "amount": "695.00",
+           "currencyCode": "USD"
+          },
+          "selectedOptions": [
+           {
+            "name": "Width",
+            "value": "3 bays"
+           },
+           {
+            "name": "Height",
+            "value": "3 levels"
+           },
+           {
+            "name": "Finish",
+            "value": "Black-stained ash"
+           }
+          ]
+         }
+        },
+        {
+         "node": {
+          "id": "gid://shopify/ProductVariant/4400112",
+          "image": {
+           "url": "img/shelf-natural",
+           "altText": "Module Shelf in natural oak, three bays and four levels, with one door and one drawer"
+          },
+          "sku": "FG-MS-34-NAT",
+          "title": "3 bays / 4 levels / Natural oak",
+          "availableForSale": true,
+          "quantityAvailable": null,
+          "price": {
+           "amount": "650.00",
+           "currencyCode": "USD"
+          },
+          "selectedOptions": [
+           {
+            "name": "Width",
+            "value": "3 bays"
+           },
+           {
+            "name": "Height",
+            "value": "4 levels"
+           },
+           {
+            "name": "Finish",
+            "value": "Natural oak"
+           }
+          ]
+         }
+        },
+        {
+         "node": {
+          "id": "gid://shopify/ProductVariant/4400113",
+          "image": {
+           "url": "img/shelf-smoked",
+           "altText": "Module Shelf in smoked oak"
+          },
+          "sku": "FG-MS-34-SMO",
+          "title": "3 bays / 4 levels / Smoked oak",
+          "availableForSale": true,
+          "quantityAvailable": null,
+          "price": {
+           "amount": "740.00",
+           "currencyCode": "USD"
+          },
+          "selectedOptions": [
+           {
+            "name": "Width",
+            "value": "3 bays"
+           },
+           {
+            "name": "Height",
+            "value": "4 levels"
+           },
+           {
+            "name": "Finish",
+            "value": "Smoked oak"
+           }
+          ]
+         }
+        },
+        {
+         "node": {
+          "id": "gid://shopify/ProductVariant/4400114",
+          "image": {
+           "url": "img/shelf-black",
+           "altText": "Module Shelf in black-stained ash"
+          },
+          "sku": "FG-MS-34-BLA",
+          "title": "3 bays / 4 levels / Black-stained ash",
+          "availableForSale": true,
+          "quantityAvailable": null,
+          "price": {
+           "amount": "785.00",
+           "currencyCode": "USD"
+          },
+          "selectedOptions": [
+           {
+            "name": "Width",
+            "value": "3 bays"
+           },
+           {
+            "name": "Height",
+            "value": "4 levels"
+           },
+           {
+            "name": "Finish",
+            "value": "Black-stained ash"
+           }
+          ]
+         }
+        },
+        {
+         "node": {
+          "id": "gid://shopify/ProductVariant/4400115",
+          "image": {
+           "url": "img/shelf-natural",
+           "altText": "Module Shelf in natural oak, three bays and four levels, with one door and one drawer"
+          },
+          "sku": "FG-MS-35-NAT",
+          "title": "3 bays / 5 levels / Natural oak",
+          "availableForSale": true,
+          "quantityAvailable": null,
+          "price": {
+           "amount": "740.00",
+           "currencyCode": "USD"
+          },
+          "selectedOptions": [
+           {
+            "name": "Width",
+            "value": "3 bays"
+           },
+           {
+            "name": "Height",
+            "value": "5 levels"
+           },
+           {
+            "name": "Finish",
+            "value": "Natural oak"
+           }
+          ]
+         }
+        },
+        {
+         "node": {
+          "id": "gid://shopify/ProductVariant/4400116",
+          "image": {
+           "url": "img/shelf-smoked",
+           "altText": "Module Shelf in smoked oak"
+          },
+          "sku": "FG-MS-35-SMO",
+          "title": "3 bays / 5 levels / Smoked oak",
+          "availableForSale": true,
+          "quantityAvailable": null,
+          "price": {
+           "amount": "830.00",
+           "currencyCode": "USD"
+          },
+          "selectedOptions": [
+           {
+            "name": "Width",
+            "value": "3 bays"
+           },
+           {
+            "name": "Height",
+            "value": "5 levels"
+           },
+           {
+            "name": "Finish",
+            "value": "Smoked oak"
+           }
+          ]
+         }
+        },
+        {
+         "node": {
+          "id": "gid://shopify/ProductVariant/4400117",
+          "image": {
+           "url": "img/shelf-black",
+           "altText": "Module Shelf in black-stained ash"
+          },
+          "sku": "FG-MS-35-BLA",
+          "title": "3 bays / 5 levels / Black-stained ash",
+          "availableForSale": true,
+          "quantityAvailable": null,
+          "price": {
+           "amount": "875.00",
+           "currencyCode": "USD"
+          },
+          "selectedOptions": [
+           {
+            "name": "Width",
+            "value": "3 bays"
+           },
+           {
+            "name": "Height",
+            "value": "5 levels"
+           },
+           {
+            "name": "Finish",
+            "value": "Black-stained ash"
+           }
+          ]
+         }
+        },
+        {
+         "node": {
+          "id": "gid://shopify/ProductVariant/4400118",
+          "image": {
+           "url": "img/shelf-natural",
+           "altText": "Module Shelf in natural oak, three bays and four levels, with one door and one drawer"
+          },
+          "sku": "FG-MS-43-NAT",
+          "title": "4 bays / 3 levels / Natural oak",
+          "availableForSale": true,
+          "quantityAvailable": null,
+          "price": {
+           "amount": "730.00",
+           "currencyCode": "USD"
+          },
+          "selectedOptions": [
+           {
+            "name": "Width",
+            "value": "4 bays"
+           },
+           {
+            "name": "Height",
+            "value": "3 levels"
+           },
+           {
+            "name": "Finish",
+            "value": "Natural oak"
+           }
+          ]
+         }
+        },
+        {
+         "node": {
+          "id": "gid://shopify/ProductVariant/4400119",
+          "image": {
+           "url": "img/shelf-smoked",
+           "altText": "Module Shelf in smoked oak"
+          },
+          "sku": "FG-MS-43-SMO",
+          "title": "4 bays / 3 levels / Smoked oak",
+          "availableForSale": true,
+          "quantityAvailable": null,
+          "price": {
+           "amount": "850.00",
+           "currencyCode": "USD"
+          },
+          "selectedOptions": [
+           {
+            "name": "Width",
+            "value": "4 bays"
+           },
+           {
+            "name": "Height",
+            "value": "3 levels"
+           },
+           {
+            "name": "Finish",
+            "value": "Smoked oak"
+           }
+          ]
+         }
+        },
+        {
+         "node": {
+          "id": "gid://shopify/ProductVariant/4400120",
+          "image": {
+           "url": "img/shelf-black",
+           "altText": "Module Shelf in black-stained ash"
+          },
+          "sku": "FG-MS-43-BLA",
+          "title": "4 bays / 3 levels / Black-stained ash",
+          "availableForSale": true,
+          "quantityAvailable": null,
+          "price": {
+           "amount": "910.00",
+           "currencyCode": "USD"
+          },
+          "selectedOptions": [
+           {
+            "name": "Width",
+            "value": "4 bays"
+           },
+           {
+            "name": "Height",
+            "value": "3 levels"
+           },
+           {
+            "name": "Finish",
+            "value": "Black-stained ash"
+           }
+          ]
+         }
+        },
+        {
+         "node": {
+          "id": "gid://shopify/ProductVariant/4400121",
+          "image": {
+           "url": "img/shelf-natural",
+           "altText": "Module Shelf in natural oak, three bays and four levels, with one door and one drawer"
+          },
+          "sku": "FG-MS-44-NAT",
+          "title": "4 bays / 4 levels / Natural oak",
+          "availableForSale": true,
+          "quantityAvailable": null,
+          "price": {
+           "amount": "845.00",
+           "currencyCode": "USD"
+          },
+          "selectedOptions": [
+           {
+            "name": "Width",
+            "value": "4 bays"
+           },
+           {
+            "name": "Height",
+            "value": "4 levels"
+           },
+           {
+            "name": "Finish",
+            "value": "Natural oak"
+           }
+          ]
+         }
+        },
+        {
+         "node": {
+          "id": "gid://shopify/ProductVariant/4400122",
+          "image": {
+           "url": "img/shelf-smoked",
+           "altText": "Module Shelf in smoked oak"
+          },
+          "sku": "FG-MS-44-SMO",
+          "title": "4 bays / 4 levels / Smoked oak",
+          "availableForSale": true,
+          "quantityAvailable": null,
+          "price": {
+           "amount": "965.00",
+           "currencyCode": "USD"
+          },
+          "selectedOptions": [
+           {
+            "name": "Width",
+            "value": "4 bays"
+           },
+           {
+            "name": "Height",
+            "value": "4 levels"
+           },
+           {
+            "name": "Finish",
+            "value": "Smoked oak"
+           }
+          ]
+         }
+        },
+        {
+         "node": {
+          "id": "gid://shopify/ProductVariant/4400123",
+          "image": {
+           "url": "img/shelf-black",
+           "altText": "Module Shelf in black-stained ash"
+          },
+          "sku": "FG-MS-44-BLA",
+          "title": "4 bays / 4 levels / Black-stained ash",
+          "availableForSale": true,
+          "quantityAvailable": null,
+          "price": {
+           "amount": "1025.00",
+           "currencyCode": "USD"
+          },
+          "selectedOptions": [
+           {
+            "name": "Width",
+            "value": "4 bays"
+           },
+           {
+            "name": "Height",
+            "value": "4 levels"
+           },
+           {
+            "name": "Finish",
+            "value": "Black-stained ash"
+           }
+          ]
+         }
+        },
+        {
+         "node": {
+          "id": "gid://shopify/ProductVariant/4400124",
+          "image": {
+           "url": "img/shelf-natural",
+           "altText": "Module Shelf in natural oak, three bays and four levels, with one door and one drawer"
+          },
+          "sku": "FG-MS-45-NAT",
+          "title": "4 bays / 5 levels / Natural oak",
+          "availableForSale": true,
+          "quantityAvailable": null,
+          "price": {
+           "amount": "960.00",
+           "currencyCode": "USD"
+          },
+          "selectedOptions": [
+           {
+            "name": "Width",
+            "value": "4 bays"
+           },
+           {
+            "name": "Height",
+            "value": "5 levels"
+           },
+           {
+            "name": "Finish",
+            "value": "Natural oak"
+           }
+          ]
+         }
+        },
+        {
+         "node": {
+          "id": "gid://shopify/ProductVariant/4400125",
+          "image": {
+           "url": "img/shelf-smoked",
+           "altText": "Module Shelf in smoked oak"
+          },
+          "sku": "FG-MS-45-SMO",
+          "title": "4 bays / 5 levels / Smoked oak",
+          "availableForSale": true,
+          "quantityAvailable": null,
+          "price": {
+           "amount": "1080.00",
+           "currencyCode": "USD"
+          },
+          "selectedOptions": [
+           {
+            "name": "Width",
+            "value": "4 bays"
+           },
+           {
+            "name": "Height",
+            "value": "5 levels"
+           },
+           {
+            "name": "Finish",
+            "value": "Smoked oak"
+           }
+          ]
+         }
+        },
+        {
+         "node": {
+          "id": "gid://shopify/ProductVariant/4400126",
+          "image": {
+           "url": "img/shelf-black",
+           "altText": "Module Shelf in black-stained ash"
+          },
+          "sku": "FG-MS-45-BLA",
+          "title": "4 bays / 5 levels / Black-stained ash",
+          "availableForSale": true,
+          "quantityAvailable": null,
+          "price": {
+           "amount": "1140.00",
+           "currencyCode": "USD"
+          },
+          "selectedOptions": [
+           {
+            "name": "Width",
+            "value": "4 bays"
+           },
+           {
+            "name": "Height",
+            "value": "5 levels"
+           },
+           {
+            "name": "Finish",
+            "value": "Black-stained ash"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "metafields": [
+       {
+        "namespace": "fg",
+        "key": "tagline",
+        "value": "Two to four bays, three to five levels. Grows when you move."
+       },
+       {
+        "namespace": "fg",
+        "key": "swatches",
+        "value": "[\"#D2A878\",\"#6E4F39\",\"#2E2A27\"]"
+       },
+       {
+        "namespace": "fg",
+        "key": "badge",
+        "value": "Configurable"
+       }
+      ]
+     }
+    },
+    {
+     "node": {
+      "id": "gid://shopify/Product/8800101",
+      "handle": "low-bench",
+      "title": "Low Bench",
+      "vendor": "Fold & Grain",
+      "productType": "Seating",
+      "description": "A 28 mm oak top on two slab legs, held square by a stretcher that passes through both and locks with oak wedges. Seats two, carries 180 kg, and takes three minutes to put together. 120 × 36 cm, 44 cm high.",
+      "descriptionHtml": "<p>A 28 mm oak top on two slab legs, held square by a stretcher that passes through both and locks with oak wedges. Seats two, carries 180 kg, and takes three minutes to put together.</p><p>120 × 36 cm, 44 cm high.</p>",
+      "tags": [
+       "room:living",
+       "room:entry",
+       "room:study",
+       "catalog"
+      ],
+      "priceRange": {
+       "minVariantPrice": {
+        "amount": "520.00",
+        "currencyCode": "USD"
+       }
+      },
+      "options": [
+       {
+        "name": "Finish",
+        "values": [
+         "Natural oak",
+         "Smoked oak"
+        ]
+       }
+      ],
+      "images": {
+       "edges": [
+        {
+         "node": {
+          "url": "img/bench-natural",
+          "altText": "Low Bench in natural oak against a limewash wall",
+          "width": 1000,
+          "height": 1000
+         }
+        },
+        {
+         "node": {
+          "url": "img/bench-smoked",
+          "altText": "Low Bench in smoked oak against a limewash wall",
+          "width": 1000,
+          "height": 1000
+         }
+        },
+        {
+         "node": {
+          "url": "img/room-study",
+          "altText": "Study with a smoked oak Module Shelf as a credenza, an oak desk by the window and a smoked oak Low Bench",
+          "width": 1000,
+          "height": 562
+         }
+        }
+       ]
+      },
+      "variants": {
+       "edges": [
+        {
+         "node": {
+          "id": "gid://shopify/ProductVariant/4400127",
+          "image": {
+           "url": "img/bench-natural",
+           "altText": "Low Bench in natural oak against a limewash wall"
+          },
+          "sku": "FG-LB-NAT",
+          "title": "Natural oak",
+          "availableForSale": true,
+          "quantityAvailable": 18,
+          "price": {
+           "amount": "520.00",
+           "currencyCode": "USD"
+          },
+          "selectedOptions": [
+           {
+            "name": "Finish",
+            "value": "Natural oak"
+           }
+          ]
+         }
+        },
+        {
+         "node": {
+          "id": "gid://shopify/ProductVariant/4400128",
+          "image": {
+           "url": "img/bench-smoked",
+           "altText": "Low Bench in smoked oak against a limewash wall"
+          },
+          "sku": "FG-LB-SMO",
+          "title": "Smoked oak",
+          "availableForSale": true,
+          "quantityAvailable": 3,
+          "price": {
+           "amount": "520.00",
+           "currencyCode": "USD"
+          },
+          "selectedOptions": [
+           {
+            "name": "Finish",
+            "value": "Smoked oak"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "metafields": [
+       {
+        "namespace": "fg",
+        "key": "tagline",
+        "value": "A slab bench with a wedged stretcher. Seat, shoe shelf, plant stand."
+       },
+       {
+        "namespace": "fg",
+        "key": "swatches",
+        "value": "[\"#D2A878\",\"#6E4F39\"]"
+       },
+       {
+        "namespace": "fg",
+        "key": "badge",
+        "value": ""
+       }
+      ]
+     }
+    },
+    {
+     "node": {
+      "id": "gid://shopify/Product/8800102",
+      "handle": "daybed",
+      "title": "Daybed",
+      "vendor": "Fold & Grain",
+      "productType": "Beds",
+      "description": "An oak frame on six short legs, a 15 cm pocket-sprung mattress and two bolsters in washable woven covers. Takes a standard single mattress if you'd rather bring your own. 200 × 90 cm, 42 cm to the top of the mattress.",
+      "descriptionHtml": "<p>An oak frame on six short legs, a 15 cm pocket-sprung mattress and two bolsters in washable woven covers. Takes a standard single mattress if you'd rather bring your own.</p><p>200 × 90 cm, 42 cm to the top of the mattress.</p>",
+      "tags": [
+       "room:bedroom",
+       "room:living",
+       "catalog",
+       "badge:Back in stock"
+      ],
+      "priceRange": {
+       "minVariantPrice": {
+        "amount": "1450.00",
+        "currencyCode": "USD"
+       }
+      },
+      "options": [
+       {
+        "name": "Fabric",
+        "values": [
+         "Oat",
+         "Rust",
+         "Fern"
+        ]
+       },
+       {
+        "name": "Finish",
+        "values": [
+         "Natural oak",
+         "Smoked oak"
+        ]
+       }
+      ],
+      "images": {
+       "edges": [
+        {
+         "node": {
+          "url": "img/daybed-oat-natural",
+          "altText": "Daybed in natural oak with oat mattress and bolsters",
+          "width": 1000,
+          "height": 1000
+         }
+        },
+        {
+         "node": {
+          "url": "img/daybed-oat-smoked",
+          "altText": "Daybed in smoked oak with oat mattress and bolsters",
+          "width": 1000,
+          "height": 1000
+         }
+        },
+        {
+         "node": {
+          "url": "img/daybed-rust-natural",
+          "altText": "Daybed in natural oak with rust mattress and bolsters",
+          "width": 1000,
+          "height": 1000
+         }
+        },
+        {
+         "node": {
+          "url": "img/daybed-rust-smoked",
+          "altText": "Daybed in smoked oak with rust mattress and bolsters",
+          "width": 1000,
+          "height": 1000
+         }
+        },
+        {
+         "node": {
+          "url": "img/daybed-fern-natural",
+          "altText": "Daybed in natural oak with fern mattress and bolsters",
+          "width": 1000,
+          "height": 1000
+         }
+        },
+        {
+         "node": {
+          "url": "img/daybed-fern-smoked",
+          "altText": "Daybed in smoked oak with fern mattress and bolsters",
+          "width": 1000,
+          "height": 1000
+         }
+        },
+        {
+         "node": {
+          "url": "img/room-bedroom",
+          "altText": "Bedroom with an oat Daybed, rust and fern cushions, and a small Module Shelf",
+          "width": 1000,
+          "height": 562
+         }
+        }
+       ]
+      },
+      "variants": {
+       "edges": [
+        {
+         "node": {
+          "id": "gid://shopify/ProductVariant/4400129",
+          "image": {
+           "url": "img/daybed-oat-natural",
+           "altText": "Daybed in natural oak with oat mattress and bolsters"
+          },
+          "sku": "FG-DB-OAT-NAT",
+          "title": "Oat / Natural oak",
+          "availableForSale": true,
+          "quantityAvailable": null,
+          "price": {
+           "amount": "1450.00",
+           "currencyCode": "USD"
+          },
+          "selectedOptions": [
+           {
+            "name": "Fabric",
+            "value": "Oat"
+           },
+           {
+            "name": "Finish",
+            "value": "Natural oak"
+           }
+          ]
+         }
+        },
+        {
+         "node": {
+          "id": "gid://shopify/ProductVariant/4400130",
+          "image": {
+           "url": "img/daybed-oat-smoked",
+           "altText": "Daybed in smoked oak with oat mattress and bolsters"
+          },
+          "sku": "FG-DB-OAT-SMO",
+          "title": "Oat / Smoked oak",
+          "availableForSale": true,
+          "quantityAvailable": null,
+          "price": {
+           "amount": "1450.00",
+           "currencyCode": "USD"
+          },
+          "selectedOptions": [
+           {
+            "name": "Fabric",
+            "value": "Oat"
+           },
+           {
+            "name": "Finish",
+            "value": "Smoked oak"
+           }
+          ]
+         }
+        },
+        {
+         "node": {
+          "id": "gid://shopify/ProductVariant/4400131",
+          "image": {
+           "url": "img/daybed-rust-natural",
+           "altText": "Daybed in natural oak with rust mattress and bolsters"
+          },
+          "sku": "FG-DB-RUS-NAT",
+          "title": "Rust / Natural oak",
+          "availableForSale": true,
+          "quantityAvailable": null,
+          "price": {
+           "amount": "1450.00",
+           "currencyCode": "USD"
+          },
+          "selectedOptions": [
+           {
+            "name": "Fabric",
+            "value": "Rust"
+           },
+           {
+            "name": "Finish",
+            "value": "Natural oak"
+           }
+          ]
+         }
+        },
+        {
+         "node": {
+          "id": "gid://shopify/ProductVariant/4400132",
+          "image": {
+           "url": "img/daybed-rust-smoked",
+           "altText": "Daybed in smoked oak with rust mattress and bolsters"
+          },
+          "sku": "FG-DB-RUS-SMO",
+          "title": "Rust / Smoked oak",
+          "availableForSale": true,
+          "quantityAvailable": null,
+          "price": {
+           "amount": "1450.00",
+           "currencyCode": "USD"
+          },
+          "selectedOptions": [
+           {
+            "name": "Fabric",
+            "value": "Rust"
+           },
+           {
+            "name": "Finish",
+            "value": "Smoked oak"
+           }
+          ]
+         }
+        },
+        {
+         "node": {
+          "id": "gid://shopify/ProductVariant/4400133",
+          "image": {
+           "url": "img/daybed-fern-natural",
+           "altText": "Daybed in natural oak with fern mattress and bolsters"
+          },
+          "sku": "FG-DB-FER-NAT",
+          "title": "Fern / Natural oak",
+          "availableForSale": true,
+          "quantityAvailable": null,
+          "price": {
+           "amount": "1450.00",
+           "currencyCode": "USD"
+          },
+          "selectedOptions": [
+           {
+            "name": "Fabric",
+            "value": "Fern"
+           },
+           {
+            "name": "Finish",
+            "value": "Natural oak"
+           }
+          ]
+         }
+        },
+        {
+         "node": {
+          "id": "gid://shopify/ProductVariant/4400134",
+          "image": {
+           "url": "img/daybed-fern-smoked",
+           "altText": "Daybed in smoked oak with fern mattress and bolsters"
+          },
+          "sku": "FG-DB-FER-SMO",
+          "title": "Fern / Smoked oak",
+          "availableForSale": true,
+          "quantityAvailable": null,
+          "price": {
+           "amount": "1450.00",
+           "currencyCode": "USD"
+          },
+          "selectedOptions": [
+           {
+            "name": "Fabric",
+            "value": "Fern"
+           },
+           {
+            "name": "Finish",
+            "value": "Smoked oak"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "metafields": [
+       {
+        "namespace": "fg",
+        "key": "tagline",
+        "value": "A guest bed that looks like it meant to be a sofa."
+       },
+       {
+        "namespace": "fg",
+        "key": "swatches",
+        "value": "[\"#C9BBA3\",\"#8E4528\",\"#4D5B38\"]"
+       },
+       {
+        "namespace": "fg",
+        "key": "badge",
+        "value": ""
+       }
+      ]
+     }
+    },
+    {
+     "node": {
+      "id": "gid://shopify/Product/8800103",
+      "handle": "side-table",
+      "title": "Side Table",
+      "vendor": "Fold & Grain",
+      "productType": "Tables",
+      "description": "Two oak slabs slot into each other at a right angle and the top drops on. Nothing else. It packs flat to 7 cm and goes together in under a minute. 45 × 45 cm, 50 cm high.",
+      "descriptionHtml": "<p>Two oak slabs slot into each other at a right angle and the top drops on. Nothing else. It packs flat to 7 cm and goes together in under a minute.</p><p>45 × 45 cm, 50 cm high.</p>",
+      "tags": [
+       "room:living",
+       "room:bedroom",
+       "catalog"
+      ],
+      "priceRange": {
+       "minVariantPrice": {
+        "amount": "240.00",
+        "currencyCode": "USD"
+       }
+      },
+      "options": [
+       {
+        "name": "Finish",
+        "values": [
+         "Natural oak",
+         "Smoked oak",
+         "Black-stained ash"
+        ]
+       }
+      ],
+      "images": {
+       "edges": [
+        {
+         "node": {
+          "url": "img/side-natural",
+          "altText": "Side Table in natural oak, two crossed slabs under a square top",
+          "width": 1000,
+          "height": 1000
+         }
+        },
+        {
+         "node": {
+          "url": "img/side-smoked",
+          "altText": "Side Table in smoked oak",
+          "width": 1000,
+          "height": 1000
+         }
+        },
+        {
+         "node": {
+          "url": "img/side-black",
+          "altText": "Side Table in black-stained ash",
+          "width": 1000,
+          "height": 1000
+         }
+        },
+        {
+         "node": {
+          "url": "img/room-bedroom-side",
+          "altText": "Natural oak Side Table at the end of a Daybed, with a ceramic vase and a bowl",
+          "width": 1000,
+          "height": 562
+         }
+        }
+       ]
+      },
+      "variants": {
+       "edges": [
+        {
+         "node": {
+          "id": "gid://shopify/ProductVariant/4400135",
+          "image": {
+           "url": "img/side-natural",
+           "altText": "Side Table in natural oak, two crossed slabs under a square top"
+          },
+          "sku": "FG-ST-NAT",
+          "title": "Natural oak",
+          "availableForSale": true,
+          "quantityAvailable": 22,
+          "price": {
+           "amount": "240.00",
+           "currencyCode": "USD"
+          },
+          "selectedOptions": [
+           {
+            "name": "Finish",
+            "value": "Natural oak"
+           }
+          ]
+         }
+        },
+        {
+         "node": {
+          "id": "gid://shopify/ProductVariant/4400136",
+          "image": {
+           "url": "img/side-smoked",
+           "altText": "Side Table in smoked oak"
+          },
+          "sku": "FG-ST-SMO",
+          "title": "Smoked oak",
+          "availableForSale": true,
+          "quantityAvailable": 9,
+          "price": {
+           "amount": "240.00",
+           "currencyCode": "USD"
+          },
+          "selectedOptions": [
+           {
+            "name": "Finish",
+            "value": "Smoked oak"
+           }
+          ]
+         }
+        },
+        {
+         "node": {
+          "id": "gid://shopify/ProductVariant/4400137",
+          "image": {
+           "url": "img/side-black",
+           "altText": "Side Table in black-stained ash"
+          },
+          "sku": "FG-ST-BLA",
+          "title": "Black-stained ash",
+          "availableForSale": true,
+          "quantityAvailable": 2,
+          "price": {
+           "amount": "240.00",
+           "currencyCode": "USD"
+          },
+          "selectedOptions": [
+           {
+            "name": "Finish",
+            "value": "Black-stained ash"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "metafields": [
+       {
+        "namespace": "fg",
+        "key": "tagline",
+        "value": "Two slabs, half-lapped, one top. Fits in a tote bag flat."
+       },
+       {
+        "namespace": "fg",
+        "key": "swatches",
+        "value": "[\"#D2A878\",\"#6E4F39\",\"#2E2A27\"]"
+       },
+       {
+        "namespace": "fg",
+        "key": "badge",
+        "value": ""
+       }
+      ]
+     }
+    },
+    {
+     "node": {
+      "id": "gid://shopify/Product/8800104",
+      "handle": "textile-cushion",
+      "title": "Textile Cushion",
+      "vendor": "Fold & Grain",
+      "productType": "Textiles",
+      "description": "A 55/45 cotton-linen weave with a hidden zip and a recycled-fiber inner. The cover goes in the wash at 40°C (104°F).",
+      "descriptionHtml": "<p>A 55/45 cotton-linen weave with a hidden zip and a recycled-fiber inner. The cover goes in the wash at 40°C (104°F).</p>",
+      "tags": [
+       "room:living",
+       "room:bedroom",
+       "room:study",
+       "catalog"
+      ],
+      "priceRange": {
+       "minVariantPrice": {
+        "amount": "85.00",
+        "currencyCode": "USD"
+       }
+      },
+      "options": [
+       {
+        "name": "Color",
+        "values": [
+         "Oat",
+         "Rust",
+         "Fern"
+        ]
+       }
+      ],
+      "images": {
+       "edges": [
+        {
+         "node": {
+          "url": "img/cushion-oat",
+          "altText": "Textile cushion in oat cotton-linen",
+          "width": 1000,
+          "height": 1000
+         }
+        },
+        {
+         "node": {
+          "url": "img/cushion-rust",
+          "altText": "Textile cushion in rust cotton-linen",
+          "width": 1000,
+          "height": 1000
+         }
+        },
+        {
+         "node": {
+          "url": "img/cushion-fern",
+          "altText": "Textile cushion in fern cotton-linen",
+          "width": 1000,
+          "height": 1000
+         }
+        },
+        {
+         "node": {
+          "url": "img/cushions",
+          "altText": "Textile cushions in oat, rust and fern",
+          "width": 1000,
+          "height": 1000
+         }
+        }
+       ]
+      },
+      "variants": {
+       "edges": [
+        {
+         "node": {
+          "id": "gid://shopify/ProductVariant/4400138",
+          "image": {
+           "url": "img/cushion-oat",
+           "altText": "Textile cushion in oat cotton-linen"
+          },
+          "sku": "FG-TC-OAT",
+          "title": "Oat",
+          "availableForSale": true,
+          "quantityAvailable": 40,
+          "price": {
+           "amount": "85.00",
+           "currencyCode": "USD"
+          },
+          "selectedOptions": [
+           {
+            "name": "Color",
+            "value": "Oat"
+           }
+          ]
+         }
+        },
+        {
+         "node": {
+          "id": "gid://shopify/ProductVariant/4400139",
+          "image": {
+           "url": "img/cushion-rust",
+           "altText": "Textile cushion in rust cotton-linen"
+          },
+          "sku": "FG-TC-RUS",
+          "title": "Rust",
+          "availableForSale": true,
+          "quantityAvailable": 4,
+          "price": {
+           "amount": "85.00",
+           "currencyCode": "USD"
+          },
+          "selectedOptions": [
+           {
+            "name": "Color",
+            "value": "Rust"
+           }
+          ]
+         }
+        },
+        {
+         "node": {
+          "id": "gid://shopify/ProductVariant/4400140",
+          "image": {
+           "url": "img/cushion-fern",
+           "altText": "Textile cushion in fern cotton-linen"
+          },
+          "sku": "FG-TC-FER",
+          "title": "Fern",
+          "availableForSale": true,
+          "quantityAvailable": 16,
+          "price": {
+           "amount": "85.00",
+           "currencyCode": "USD"
+          },
+          "selectedOptions": [
+           {
+            "name": "Color",
+            "value": "Fern"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "metafields": [
+       {
+        "namespace": "fg",
+        "key": "tagline",
+        "value": "Heavy woven cotton-linen, feather-free fill, 50 × 50 cm."
+       },
+       {
+        "namespace": "fg",
+        "key": "swatches",
+        "value": "[\"#C9BBA3\",\"#8E4528\",\"#4D5B38\"]"
+       },
+       {
+        "namespace": "fg",
+        "key": "badge",
+        "value": ""
+       }
+      ]
+     }
+    },
+    {
+     "node": {
+      "id": "gid://shopify/Product/8800105",
+      "handle": "module-door",
+      "title": "Module Door",
+      "vendor": "Fold & Grain",
+      "productType": "Shelf add-on",
+      "description": "Solid oak door for one Module Shelf bay. Soft-close hinge pins into the wedge holes.",
+      "descriptionHtml": "<p>Solid oak door for one Module Shelf bay. Soft-close hinge pins into the wedge holes.</p>",
+      "tags": [
+       "hidden"
+      ],
+      "priceRange": {
+       "minVariantPrice": {
+        "amount": "85.50",
+        "currencyCode": "USD"
+       }
+      },
+      "options": [
+       {
+        "name": "Finish",
+        "values": [
+         "Natural oak",
+         "Smoked oak",
+         "Black-stained ash"
+        ]
+       },
+       {
+        "name": "Pricing",
+        "values": [
+         "Single",
+         "Fitted set"
+        ]
+       }
+      ],
+      "images": {
+       "edges": [
+        {
+         "node": {
+          "url": "img/shelf-natural",
+          "altText": "Module Shelf in natural oak, three bays and four levels, with one door and one drawer",
+          "width": 1000,
+          "height": 1000
+         }
+        }
+       ]
+      },
+      "variants": {
+       "edges": [
+        {
+         "node": {
+          "id": "gid://shopify/ProductVariant/4400141",
+          "image": null,
+          "sku": "FG-MD-NAT",
+          "title": "Natural oak / Single",
+          "availableForSale": true,
+          "quantityAvailable": null,
+          "price": {
+           "amount": "95.00",
+           "currencyCode": "USD"
+          },
+          "selectedOptions": [
+           {
+            "name": "Finish",
+            "value": "Natural oak"
+           },
+           {
+            "name": "Pricing",
+            "value": "Single"
+           }
+          ]
+         }
+        },
+        {
+         "node": {
+          "id": "gid://shopify/ProductVariant/4400142",
+          "image": null,
+          "sku": "FG-MD-NAT-SET",
+          "title": "Natural oak / Fitted set",
+          "availableForSale": true,
+          "quantityAvailable": null,
+          "price": {
+           "amount": "85.50",
+           "currencyCode": "USD"
+          },
+          "selectedOptions": [
+           {
+            "name": "Finish",
+            "value": "Natural oak"
+           },
+           {
+            "name": "Pricing",
+            "value": "Fitted set"
+           }
+          ]
+         }
+        },
+        {
+         "node": {
+          "id": "gid://shopify/ProductVariant/4400143",
+          "image": null,
+          "sku": "FG-MD-SMO",
+          "title": "Smoked oak / Single",
+          "availableForSale": true,
+          "quantityAvailable": null,
+          "price": {
+           "amount": "95.00",
+           "currencyCode": "USD"
+          },
+          "selectedOptions": [
+           {
+            "name": "Finish",
+            "value": "Smoked oak"
+           },
+           {
+            "name": "Pricing",
+            "value": "Single"
+           }
+          ]
+         }
+        },
+        {
+         "node": {
+          "id": "gid://shopify/ProductVariant/4400144",
+          "image": null,
+          "sku": "FG-MD-SMO-SET",
+          "title": "Smoked oak / Fitted set",
+          "availableForSale": true,
+          "quantityAvailable": null,
+          "price": {
+           "amount": "85.50",
+           "currencyCode": "USD"
+          },
+          "selectedOptions": [
+           {
+            "name": "Finish",
+            "value": "Smoked oak"
+           },
+           {
+            "name": "Pricing",
+            "value": "Fitted set"
+           }
+          ]
+         }
+        },
+        {
+         "node": {
+          "id": "gid://shopify/ProductVariant/4400145",
+          "image": null,
+          "sku": "FG-MD-BLA",
+          "title": "Black-stained ash / Single",
+          "availableForSale": true,
+          "quantityAvailable": null,
+          "price": {
+           "amount": "95.00",
+           "currencyCode": "USD"
+          },
+          "selectedOptions": [
+           {
+            "name": "Finish",
+            "value": "Black-stained ash"
+           },
+           {
+            "name": "Pricing",
+            "value": "Single"
+           }
+          ]
+         }
+        },
+        {
+         "node": {
+          "id": "gid://shopify/ProductVariant/4400146",
+          "image": null,
+          "sku": "FG-MD-BLA-SET",
+          "title": "Black-stained ash / Fitted set",
+          "availableForSale": true,
+          "quantityAvailable": null,
+          "price": {
+           "amount": "85.50",
+           "currencyCode": "USD"
+          },
+          "selectedOptions": [
+           {
+            "name": "Finish",
+            "value": "Black-stained ash"
+           },
+           {
+            "name": "Pricing",
+            "value": "Fitted set"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "metafields": [
+       {
+        "namespace": "fg",
+        "key": "tagline",
+        "value": "Hangs on the shelf wedges. Finger-hole pull."
+       },
+       {
+        "namespace": "fg",
+        "key": "swatches",
+        "value": "[]"
+       },
+       {
+        "namespace": "fg",
+        "key": "badge",
+        "value": ""
+       }
+      ]
+     }
+    },
+    {
+     "node": {
+      "id": "gid://shopify/Product/8800106",
+      "handle": "module-drawer",
+      "title": "Module Drawer",
+      "vendor": "Fold & Grain",
+      "productType": "Shelf add-on",
+      "description": "Solid oak drawer for one Module Shelf bay, running on waxed oak runners.",
+      "descriptionHtml": "<p>Solid oak drawer for one Module Shelf bay, running on waxed oak runners.</p>",
+      "tags": [
+       "hidden"
+      ],
+      "priceRange": {
+       "minVariantPrice": {
+        "amount": "108.00",
+        "currencyCode": "USD"
+       }
+      },
+      "options": [
+       {
+        "name": "Finish",
+        "values": [
+         "Natural oak",
+         "Smoked oak",
+         "Black-stained ash"
+        ]
+       },
+       {
+        "name": "Pricing",
+        "values": [
+         "Single",
+         "Fitted set"
+        ]
+       }
+      ],
+      "images": {
+       "edges": [
+        {
+         "node": {
+          "url": "img/shelf-natural",
+          "altText": "Module Shelf in natural oak, three bays and four levels, with one door and one drawer",
+          "width": 1000,
+          "height": 1000
+         }
+        }
+       ]
+      },
+      "variants": {
+       "edges": [
+        {
+         "node": {
+          "id": "gid://shopify/ProductVariant/4400147",
+          "image": null,
+          "sku": "FG-MW-NAT",
+          "title": "Natural oak / Single",
+          "availableForSale": true,
+          "quantityAvailable": null,
+          "price": {
+           "amount": "120.00",
+           "currencyCode": "USD"
+          },
+          "selectedOptions": [
+           {
+            "name": "Finish",
+            "value": "Natural oak"
+           },
+           {
+            "name": "Pricing",
+            "value": "Single"
+           }
+          ]
+         }
+        },
+        {
+         "node": {
+          "id": "gid://shopify/ProductVariant/4400148",
+          "image": null,
+          "sku": "FG-MW-NAT-SET",
+          "title": "Natural oak / Fitted set",
+          "availableForSale": true,
+          "quantityAvailable": null,
+          "price": {
+           "amount": "108.00",
+           "currencyCode": "USD"
+          },
+          "selectedOptions": [
+           {
+            "name": "Finish",
+            "value": "Natural oak"
+           },
+           {
+            "name": "Pricing",
+            "value": "Fitted set"
+           }
+          ]
+         }
+        },
+        {
+         "node": {
+          "id": "gid://shopify/ProductVariant/4400149",
+          "image": null,
+          "sku": "FG-MW-SMO",
+          "title": "Smoked oak / Single",
+          "availableForSale": true,
+          "quantityAvailable": null,
+          "price": {
+           "amount": "120.00",
+           "currencyCode": "USD"
+          },
+          "selectedOptions": [
+           {
+            "name": "Finish",
+            "value": "Smoked oak"
+           },
+           {
+            "name": "Pricing",
+            "value": "Single"
+           }
+          ]
+         }
+        },
+        {
+         "node": {
+          "id": "gid://shopify/ProductVariant/4400150",
+          "image": null,
+          "sku": "FG-MW-SMO-SET",
+          "title": "Smoked oak / Fitted set",
+          "availableForSale": true,
+          "quantityAvailable": null,
+          "price": {
+           "amount": "108.00",
+           "currencyCode": "USD"
+          },
+          "selectedOptions": [
+           {
+            "name": "Finish",
+            "value": "Smoked oak"
+           },
+           {
+            "name": "Pricing",
+            "value": "Fitted set"
+           }
+          ]
+         }
+        },
+        {
+         "node": {
+          "id": "gid://shopify/ProductVariant/4400151",
+          "image": null,
+          "sku": "FG-MW-BLA",
+          "title": "Black-stained ash / Single",
+          "availableForSale": true,
+          "quantityAvailable": null,
+          "price": {
+           "amount": "120.00",
+           "currencyCode": "USD"
+          },
+          "selectedOptions": [
+           {
+            "name": "Finish",
+            "value": "Black-stained ash"
+           },
+           {
+            "name": "Pricing",
+            "value": "Single"
+           }
+          ]
+         }
+        },
+        {
+         "node": {
+          "id": "gid://shopify/ProductVariant/4400152",
+          "image": null,
+          "sku": "FG-MW-BLA-SET",
+          "title": "Black-stained ash / Fitted set",
+          "availableForSale": true,
+          "quantityAvailable": null,
+          "price": {
+           "amount": "108.00",
+           "currencyCode": "USD"
+          },
+          "selectedOptions": [
+           {
+            "name": "Finish",
+            "value": "Black-stained ash"
+           },
+           {
+            "name": "Pricing",
+            "value": "Fitted set"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "metafields": [
+       {
+        "namespace": "fg",
+        "key": "tagline",
+        "value": "A full-depth oak drawer on wooden runners."
+       },
+       {
+        "namespace": "fg",
+        "key": "swatches",
+        "value": "[]"
+       },
+       {
+        "namespace": "fg",
+        "key": "badge",
+        "value": ""
+       }
+      ]
+     }
+    },
+    {
+     "node": {
+      "id": "gid://shopify/Product/8800107",
+      "handle": "wall-anchor-kit",
+      "title": "Wall Anchor Kit",
+      "vendor": "Fold & Grain",
+      "productType": "Accessory",
+      "description": "Two oak cleats that sit under the top shelf, two powder-coated steel angles, and screws with plugs for brick, block and stud walls. Ten minutes with a drill, and the shelf stays put when someone climbs it.",
+      "descriptionHtml": "<p>Two oak cleats that sit under the top shelf, two powder-coated steel angles, and screws with plugs for brick, block and stud walls. Ten minutes with a drill, and the shelf stays put when someone climbs it.</p>",
+      "tags": [
+       "hidden"
+      ],
+      "priceRange": {
+       "minVariantPrice": {
+        "amount": "24.00",
+        "currencyCode": "USD"
+       }
+      },
+      "options": [
+       {
+        "name": "Title",
+        "values": [
+         "Default Title"
+        ]
+       }
+      ],
+      "images": {
+       "edges": [
+        {
+         "node": {
+          "url": "img/anchor-kit",
+          "altText": "Wall anchor kit in use: a black steel bracket fixing the top of an oak shelf to the wall, the spare bracket and plugs in a linen pouch",
+          "width": 1000,
+          "height": 1000
+         }
+        }
+       ]
+      },
+      "variants": {
+       "edges": [
+        {
+         "node": {
+          "id": "gid://shopify/ProductVariant/4400153",
+          "image": null,
+          "sku": "FG-ANCHOR",
+          "title": "Default Title",
+          "availableForSale": true,
+          "quantityAvailable": 140,
+          "price": {
+           "amount": "24.00",
+           "currencyCode": "USD"
+          },
+          "selectedOptions": [
+           {
+            "name": "Title",
+            "value": "Default Title"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "metafields": [
+       {
+        "namespace": "fg",
+        "key": "tagline",
+        "value": "Two oak cleats and steel angles. Any shelf over 3 levels should have one."
+       },
+       {
+        "namespace": "fg",
+        "key": "swatches",
+        "value": "[]"
+       },
+       {
+        "namespace": "fg",
+        "key": "badge",
+        "value": ""
+       }
+      ]
+     }
+    },
+    {
+     "node": {
+      "id": "gid://shopify/Product/8800108",
+      "handle": "oil-care-kit",
+      "title": "Oil Care Kit",
+      "vendor": "Fold & Grain",
+      "productType": "Accessory",
+      "description": "250 ml of the same plant-based hardwax oil we finish with, a lint-free cotton cloth, a 400-grit pad for rings and scratches, and an oak offcut to test on. Enough for one coat on a 4 × 5 shelf, or a year of touch-ups.",
+      "descriptionHtml": "<p>250 ml of the same plant-based hardwax oil we finish with, a lint-free cotton cloth, a 400-grit pad for rings and scratches, and an oak offcut to test on. Enough for one coat on a 4 × 5 shelf, or a year of touch-ups.</p>",
+      "tags": [
+       "hidden"
+      ],
+      "priceRange": {
+       "minVariantPrice": {
+        "amount": "38.00",
+        "currencyCode": "USD"
+       }
+      },
+      "options": [
+       {
+        "name": "Title",
+        "values": [
+         "Default Title"
+        ]
+       }
+      ],
+      "images": {
+       "edges": [
+        {
+         "node": {
+          "url": "img/care-kit",
+          "altText": "Oil care kit: a Fold & Grain tin of hardwax oil, a cotton cloth and a fine pad on an oak offcut",
+          "width": 1000,
+          "height": 1000
+         }
+        }
+       ]
+      },
+      "variants": {
+       "edges": [
+        {
+         "node": {
+          "id": "gid://shopify/ProductVariant/4400154",
+          "image": null,
+          "sku": "FG-CARE",
+          "title": "Default Title",
+          "availableForSale": true,
+          "quantityAvailable": 90,
+          "price": {
+           "amount": "38.00",
+           "currencyCode": "USD"
+          },
+          "selectedOptions": [
+           {
+            "name": "Title",
+            "value": "Default Title"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "metafields": [
+       {
+        "namespace": "fg",
+        "key": "tagline",
+        "value": "A year of hardwax oil, a cotton cloth and a fine pad."
+       },
+       {
+        "namespace": "fg",
+        "key": "swatches",
+        "value": "[]"
+       },
+       {
+        "namespace": "fg",
+        "key": "badge",
+        "value": ""
+       }
+      ]
+     }
+    },
+    {
+     "node": {
+      "id": "gid://shopify/Product/8800109",
+      "handle": "white-glove-assembly",
+      "title": "White-Glove Assembly",
+      "vendor": "Fold & Grain",
+      "productType": "Service",
+      "description": "The delivery crew stays on: they build every piece in the order, level it on your floor, fit doors and drawers, anchor tall shelves to the wall and take all the packaging away. Added to white-glove delivery only.",
+      "descriptionHtml": "<p>The delivery crew stays on: they build every piece in the order, level it on your floor, fit doors and drawers, anchor tall shelves to the wall and take all the packaging away. Added to white-glove delivery only.</p>",
+      "tags": [
+       "hidden"
+      ],
+      "priceRange": {
+       "minVariantPrice": {
+        "amount": "149.00",
+        "currencyCode": "USD"
+       }
+      },
+      "options": [
+       {
+        "name": "Title",
+        "values": [
+         "Default Title"
+        ]
+       }
+      ],
+      "images": {
+       "edges": [
+        {
+         "node": {
+          "url": "img/assembly",
+          "altText": "Two delivery crew lifting an oak side panel into place on a Module Shelf",
+          "width": 1000,
+          "height": 1000
+         }
+        }
+       ]
+      },
+      "variants": {
+       "edges": [
+        {
+         "node": {
+          "id": "gid://shopify/ProductVariant/4400155",
+          "image": null,
+          "sku": "FG-ASSEMBLY",
+          "title": "Default Title",
+          "availableForSale": true,
+          "quantityAvailable": null,
+          "price": {
+           "amount": "149.00",
+           "currencyCode": "USD"
+          },
+          "selectedOptions": [
+           {
+            "name": "Title",
+            "value": "Default Title"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "metafields": [
+       {
+        "namespace": "fg",
+        "key": "tagline",
+        "value": "We build it, level it and fix it to the wall."
+       },
+       {
+        "namespace": "fg",
+        "key": "swatches",
+        "value": "[]"
+       },
+       {
+        "namespace": "fg",
+        "key": "badge",
+        "value": ""
+       }
+      ]
+     }
+    },
+    {
+     "node": {
+      "id": "gid://shopify/Product/8800110",
+      "handle": "sample-set",
+      "title": "Free Sample Set",
+      "vendor": "Fold & Grain",
+      "productType": "Samples",
+      "description": "Pick up to five wood and fabric samples. They arrive in a mailbox-size envelope within 3 business days.",
+      "descriptionHtml": "<p>Pick up to five wood and fabric samples. They arrive in a mailbox-size envelope within 3 business days.</p>",
+      "tags": [
+       "hidden"
+      ],
+      "priceRange": {
+       "minVariantPrice": {
+        "amount": "0.00",
+        "currencyCode": "USD"
+       }
+      },
+      "options": [
+       {
+        "name": "Title",
+        "values": [
+         "Default Title"
+        ]
+       }
+      ],
+      "images": {
+       "edges": [
+        {
+         "node": {
+          "url": "img/sample-set",
+          "altText": "Free samples: natural oak, smoked oak and black-stained ash boards with oat, rust and fern fabric",
+          "width": 1000,
+          "height": 1000
+         }
+        }
+       ]
+      },
+      "variants": {
+       "edges": [
+        {
+         "node": {
+          "id": "gid://shopify/ProductVariant/4400156",
+          "image": null,
+          "sku": "FG-SAMPLES",
+          "title": "Default Title",
+          "availableForSale": true,
+          "quantityAvailable": null,
+          "price": {
+           "amount": "0.00",
+           "currencyCode": "USD"
+          },
+          "selectedOptions": [
+           {
+            "name": "Title",
+            "value": "Default Title"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "metafields": [
+       {
+        "namespace": "fg",
+        "key": "tagline",
+        "value": "Up to five 10 × 10 cm samples, mailed free."
+       },
+       {
+        "namespace": "fg",
+        "key": "swatches",
+        "value": "[]"
+       },
+       {
+        "namespace": "fg",
+        "key": "badge",
+        "value": ""
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

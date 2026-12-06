@@ -1,0 +1,10 @@
+{%- comment -%}
+  Star rating and review count near the title, from the standard review metafields
+  (reviews.rating, reviews.rating_count) that review apps write. Renders nothing without them.
+{%- endcomment -%}
+{%- assign rating = product.metafields.reviews.rating.value -%}
+{%- assign count = product.metafields.reviews.rating_count.value -%}
+{%- if rating != blank and count > 0 -%}
+  {%- assign r = rating.rating | round: 1 -%}
+  <a class="rating-link" href="#reviews">{% render 'stars', rating: r %} <span><b>{{ r }}</b> · {{ count }} reviews</span></a>
+{%- endif -%}

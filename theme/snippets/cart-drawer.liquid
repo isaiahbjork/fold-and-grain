@@ -1,0 +1,24 @@
+{%- comment -%}
+  Cart drawer shell. theme.js fills it from /cart.js and keeps it in sync via the Ajax Cart API.
+  Without JS the cart icon links to /cart (main-cart section) instead.
+{%- endcomment -%}
+<div class="drawer" data-drawer aria-hidden="true">
+  <div class="drawer__scrim" data-cart-close></div>
+  <section class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="cart-title" tabindex="-1" data-lenis-prevent>
+    <div class="drawer__head">
+      <h2 id="cart-title" class="h4">{{ 'cart.title' | t }}</h2>
+      <button class="icon-btn" type="button" data-cart-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
+    </div>
+    <div class="drawer__body" data-cart-body></div>
+    <div class="drawer__foot" data-cart-foot hidden></div>
+    <div class="drawer__pay" data-cart-pay{% if cart.item_count == 0 %} hidden{% endif %}>
+      {%- if settings.cart_express and additional_checkout_buttons -%}<div class="express-shop">{{ content_for_additional_checkout_buttons }}</div>{%- endif -%}
+      {%- if settings.show_payment_icons -%}
+        <ul class="pay-icons" aria-label="We accept">{%- for type in shop.enabled_payment_types -%}<li>{{ type | payment_type_svg_tag }}</li>{%- endfor -%}</ul>
+      {%- endif -%}
+    </div>
+  </section>
+</div>
+<template id="fg-empty-cart">
+  <div class="empty">{% render 'empty-bay' %}<h3 class="h3">{{ 'cart.empty' | t }}</h3><p class="muted" style="margin:0">{{ 'cart.empty_text' | t }}</p><a class="btn" href="{{ routes.all_products_collection_url }}">Shop the range</a></div>
+</template>

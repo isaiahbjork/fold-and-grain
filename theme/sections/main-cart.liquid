@@ -1,0 +1,39 @@
+<section class="container" style="padding-block:48px 96px">
+  <h1 class="h2" style="margin-bottom:24px">{{ 'cart.title' | t }}</h1>
+  {%- if cart.item_count > 0 -%}
+    <form action="{{ routes.cart_url }}" method="post" class="pdp" style="padding-top:0" novalidate>
+      <div>
+        {%- for item in cart.items -%}
+          <div class="line">
+            {% render 'image', image: item.image, sizes: '84px', widths: '200', alt: '' %}
+            <div>
+              <div class="row"><h2 class="h4" style="font:500 1rem/1.3 var(--f-text)"><a href="{{ item.url }}">{{ item.product.title | escape }}</a></h2><span class="num">{{ item.final_line_price | money }}</span></div>
+              <p class="props">{%- unless item.product.has_only_default_variant -%}{{ item.variant.title | escape }}{%- endunless -%}{%- for p in item.properties -%}{%- assign first = p.first | slice: 0 -%}{%- unless first == '_' or p.last == blank -%} · {{ p.first }}: {{ p.last }}{%- endunless -%}{%- endfor -%}</p>
+              <div class="row">
+                <label for="qty-{{ forloop.index }}" class="small">{{ 'products.quantity' | t }}</label>
+                <input id="qty-{{ forloop.index }}" type="number" name="updates[]" value="{{ item.quantity }}" min="0" style="width:80px;min-height:44px;border:1.5px solid var(--line-2);border-radius:6px;padding:0 10px">
+                <a class="link remove" href="{{ item.url_to_remove }}">{{ 'cart.remove' | t }}</a>
+              </div>
+            </div>
+          </div>
+        {%- endfor -%}
+        {%- if settings.cart_gift_options -%}
+          <div class="gift" style="margin-top:16px"><label for="cart-note" style="font-weight:500">{{ 'cart.gift_note' | t }} <span class="opt">optional</span></label><textarea id="cart-note" name="note">{{ cart.note }}</textarea>
+            <label><input type="checkbox" name="attributes[Hide prices]" value="Yes"{% if cart.attributes['Hide prices'] == 'Yes' %} checked{% endif %}> {{ 'cart.hide_prices' | t }}</label></div>
+        {%- endif -%}
+      </div>
+      <aside class="buybox">
+        <div class="totals"><span>{{ 'cart.subtotal' | t }}</span><span class="num">{{ cart.total_price | money }}</span></div>
+        <button class="btn btn--ghost btn--block" type="submit" name="update">Update cart</button>
+        <button class="btn btn--block" type="submit" name="checkout">{{ 'cart.checkout' | t }}</button>
+        {%- if settings.cart_express and additional_checkout_buttons -%}<div class="express-shop">{{ content_for_additional_checkout_buttons }}</div>{%- endif -%}
+        {%- if settings.show_payment_icons -%}<ul class="pay-icons" aria-label="We accept">{%- for type in shop.enabled_payment_types -%}<li>{{ type | payment_type_svg_tag }}</li>{%- endfor -%}</ul>{%- endif -%}
+      </aside>
+    </form>
+  {%- else -%}
+    <div class="empty">{% render 'empty-bay' %}<h2 class="h3">{{ 'cart.empty' | t }}</h2><p class="muted">{{ 'cart.empty_text' | t }}</p><a class="btn" href="{{ routes.all_products_collection_url }}">Shop the range</a></div>
+  {%- endif -%}
+</section>
+{% schema %}
+{ "name": "Cart page", "settings": [] }
+{% endschema %}

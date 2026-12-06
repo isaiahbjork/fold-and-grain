@@ -1,0 +1,18 @@
+{%- comment -%} Recently viewed: stored on the shopper's device by theme.js; this product is remembered on view. {%- endcomment -%}
+<section class="recent section--tight" data-recent hidden aria-labelledby="recent-{{ section.id }}">
+  <div class="container">
+    <h2 id="recent-{{ section.id }}" class="h4">{{ section.settings.heading | escape }}</h2>
+    <ul class="recent__list" data-recent-list></ul>
+  </div>
+  {%- if product -%}
+    {%- capture price -%}{% if product.price_varies %}from {{ product.price_min | money }}{% else %}{{ product.price | money }}{% endif %}{%- endcapture -%}
+    <script type="application/json" data-recent-self>{ "handle": {{ product.handle | json }}, "title": {{ product.title | json }}, "url": {{ product.url | json }}, "image": {{ product.featured_image | image_url: width: 240 | json }}, "price": {{ price | strip_html | json }} }</script>
+  {%- endif -%}
+</section>
+{% schema %}
+{
+  "name": "Recently viewed",
+  "settings": [{ "type": "text", "id": "heading", "label": "Heading", "default": "Recently viewed" }],
+  "presets": [{ "name": "Recently viewed" }]
+}
+{% endschema %}

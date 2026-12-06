@@ -1,0 +1,209 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "door_product": "module-door",
+        "drawer_product": "module-drawer"
+      },
+      "blocks": {
+        "faq1": {
+          "type": "faq",
+          "settings": {
+            "question": "Do I really need no tools?",
+            "answer": "<p>Really. Shelves drop into slots, and oak wedges lock them. A palm push sets each wedge.</p>"
+          }
+        },
+        "faq2": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I add bays or levels later?",
+            "answer": "<p>Yes. An extra bay ships with one side panel and its shelves, because it shares the side next door.</p>"
+          }
+        },
+        "faq3": {
+          "type": "faq",
+          "settings": {
+            "question": "When will it arrive?",
+            "answer": "<p>We show a real date before you pay. Orders in before 2 pm ET start that day.</p>"
+          }
+        },
+        "desc": {
+          "type": "description"
+        }
+      },
+      "block_order": [
+        "faq1",
+        "faq2",
+        "faq3",
+        "desc"
+      ]
+    },
+    "assembly": {
+      "type": "assembly-story",
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "title": "Stand the two sides up.",
+            "text": "They're labelled A, slots facing in.",
+            "at": 0
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "title": "Drop the shelves into the slots.",
+            "text": "Each shelf (B) has a tenon at both ends.",
+            "at": 25
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "title": "Tap the oak wedges home.",
+            "text": "You'll hear it click.",
+            "at": 60
+          }
+        },
+        "s4": {
+          "type": "step",
+          "settings": {
+            "title": "Hang doors and drawers.",
+            "text": "Same wedge holes. Add more any time.",
+            "at": 90
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ]
+    },
+    "reviews": {
+      "type": "reviews",
+      "blocks": {
+        "r1": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "title": "Built it before the kettle boiled. Nearly.",
+            "text": "Eleven minutes by my phone timer, and that included reading the one-page sheet. The wedges really do click. It stands dead straight on an old wonky floor.",
+            "name": "Hannah K.",
+            "city": "Pittsburgh, PA",
+            "room": "living",
+            "minutes": 11,
+            "product_label": "Module Shelf 3 × 4",
+            "image": "shopify://shop_images/fg-rev-1.webp"
+          }
+        },
+        "r2": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "title": "Moved it across two apartments already",
+            "text": "Took it apart in 6 minutes, carried it down four flights in two trips, rebuilt it as a credenza in the new place. Two drawers stacked in one bay for files. The smoked oak is darker in person, which I prefer.",
+            "name": "Inés R.",
+            "city": "Chicago, IL",
+            "room": "study",
+            "minutes": 22,
+            "product_label": "Module Shelf 4 × 3, smoked",
+            "image": "shopify://shop_images/fg-rev-3.webp"
+          }
+        },
+        "r3": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "title": "Bedside unit and a bookshelf in one",
+            "text": "Two bays by three levels next to the bed, drawer at the top for chargers. Seven minutes to build.",
+            "name": "Sofia R.",
+            "city": "Miami, FL",
+            "room": "bedroom",
+            "minutes": 7,
+            "product_label": "Module Shelf 2 × 3, natural"
+          }
+        },
+        "r4": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "title": "Doors where I wanted them",
+            "text": "I put the doors on the top row so the printer and cables hide at eye level and the books sit low for the kids. Being able to tap each cubby on the page sold me.",
+            "name": "Kenji H.",
+            "city": "Seattle, WA",
+            "room": "study",
+            "minutes": 12,
+            "product_label": "Module Shelf 3 × 3, smoked"
+          }
+        },
+        "r5": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "title": "Added a bay when we moved",
+            "text": "Bought three bays for a rental, added a fourth when we bought a place. The new side panel matched the old ones after a week in the light.",
+            "name": "Leah M.",
+            "city": "Columbus, OH",
+            "room": "living",
+            "minutes": 13,
+            "product_label": "Module Shelf 3 × 4, natural"
+          }
+        },
+        "r6": {
+          "type": "review",
+          "settings": {
+            "stars": 3,
+            "title": "Lovely wood, one wedge was too tight",
+            "text": "Gorgeous shelf, but one wedge would not go in by hand and I ended up tapping it with a shoe. Took 35 minutes in the end. Customer service were quick.",
+            "name": "Daniel O.",
+            "city": "Austin, TX",
+            "room": "living",
+            "minutes": 35,
+            "product_label": "Module Shelf 4 × 5",
+            "reply_by": "Rosa, workshop lead",
+            "reply": "Sorry Daniel, that wedge was cut from a board that hadn't finished drying. We sent a spare set and changed our process: every batch is now test-fitted at 45% humidity before it ships."
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4",
+        "r5",
+        "r6"
+      ],
+      "settings": {
+        "heading": "Module Shelves, photographed in their homes.",
+        "count": "1,302 shelf reviews"
+      }
+    },
+    "pairs": {
+      "type": "product-pairs",
+      "settings": {
+        "heading": "Pairs with your shelf",
+        "products": [
+          "wall-anchor-kit",
+          "oil-care-kit",
+          "side-table"
+        ]
+      }
+    },
+    "recent": {
+      "type": "recently-viewed",
+      "settings": {
+        "heading": "Recently viewed"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "pairs",
+    "assembly",
+    "reviews",
+    "recent"
+  ]
+}

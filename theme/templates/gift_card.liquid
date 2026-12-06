@@ -1,0 +1,11 @@
+{% layout none %}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Gift card · {{ shop.name }}</title>{{ 'theme.css' | asset_url | stylesheet_tag }}{{ content_for_header }}</head>
+<body><main class="container section" style="max-width:640px">
+  <h1 class="h2">{{ gift_card.initial_value | money }} to spend at {{ shop.name }}</h1>
+  <p class="lede">Code: <b class="num">{{ gift_card.code | format_code }}</b></p>
+  {%- if gift_card.expired -%}<p class="notice">Expired on {{ gift_card.expires_on | date: '%B %-d, %Y' }}.</p>{%- endif -%}
+  <p>Balance: {{ gift_card.balance | money }}</p>
+  <a class="btn" href="{{ shop.url }}">Start shopping</a>
+</main></body></html>

@@ -1,0 +1,371 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Fold & Grain",
+    "theme_version": "1.0.0",
+    "theme_author": "Isaiah B.",
+    "theme_documentation_url": "https://github.com/isaiahbjork/fold-and-grain",
+    "theme_support_url": "https://github.com/isaiahbjork/fold-and-grain/issues"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Two brand colours, wood tones, one accent"
+      },
+      {
+        "type": "color",
+        "id": "color_linen",
+        "label": "Linen (background)",
+        "default": "#F5F1EA"
+      },
+      {
+        "type": "color",
+        "id": "color_charcoal",
+        "label": "Charcoal (text)",
+        "default": "#2A2826"
+      },
+      {
+        "type": "color",
+        "id": "color_oak",
+        "label": "Oak",
+        "default": "#C89B6D"
+      },
+      {
+        "type": "color",
+        "id": "color_walnut",
+        "label": "Walnut (buttons)",
+        "default": "#5B3A29"
+      },
+      {
+        "type": "color",
+        "id": "color_moss",
+        "label": "Moss (in-stock state)",
+        "default": "#6F7D4F"
+      }
+    ]
+  },
+  {
+    "name": "Delivery & cart",
+    "settings": [
+      {
+        "type": "number",
+        "id": "free_whiteglove_threshold",
+        "label": "Free white-glove delivery over ($)",
+        "default": 1000
+      },
+      {
+        "type": "number",
+        "id": "whiteglove_fee",
+        "label": "White-glove fee below threshold ($)",
+        "default": 79
+      },
+      {
+        "type": "range",
+        "id": "cutoff_hour",
+        "label": "Daily order cut-off (workshop time)",
+        "min": 10,
+        "max": 18,
+        "step": 1,
+        "unit": "h",
+        "default": 14
+      },
+      {
+        "type": "select",
+        "id": "cutoff_timezone",
+        "label": "Workshop time zone",
+        "default": "America/New_York",
+        "options": [
+          {
+            "value": "America/New_York",
+            "label": "Eastern"
+          },
+          {
+            "value": "America/Chicago",
+            "label": "Central"
+          },
+          {
+            "value": "America/Denver",
+            "label": "Mountain"
+          },
+          {
+            "value": "America/Los_Angeles",
+            "label": "Pacific"
+          },
+          {
+            "value": "Europe/London",
+            "label": "London"
+          },
+          {
+            "value": "Europe/Berlin",
+            "label": "Central Europe"
+          },
+          {
+            "value": "Australia/Sydney",
+            "label": "Sydney"
+          }
+        ]
+      },
+      {
+        "type": "range",
+        "id": "transit_days",
+        "label": "White-glove transit, working days",
+        "min": 1,
+        "max": 10,
+        "step": 1,
+        "default": 4
+      },
+      {
+        "type": "text",
+        "id": "holidays",
+        "label": "Non-working days",
+        "info": "Comma-separated YYYY-MM-DD. Excluded from delivery dates.",
+        "default": "2026-11-26,2026-12-25,2027-01-01,2027-01-18,2027-02-15,2027-05-31,2027-07-05"
+      },
+      {
+        "type": "collection",
+        "id": "upsell_collection",
+        "label": "Cart drawer: Complete the room"
+      },
+      {
+        "type": "checkbox",
+        "id": "cart_gift_options",
+        "label": "Show gift note and gift options in cart",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "cart_express",
+        "label": "Show express checkout buttons in the cart drawer",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_payment_icons",
+        "label": "Show accepted payment icons",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Upsells & offers",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Reward tiers in the cart"
+      },
+      {
+        "type": "paragraph",
+        "content": "One progress bar, three milestones: a free gift, free white-glove delivery (threshold under Delivery & cart), and a top reward. Make each one real with an automatic discount in Shopify admin; see PUSH_TO_SHOPIFY.md."
+      },
+      {
+        "type": "number",
+        "id": "tier_gift_threshold",
+        "label": "Free gift over ($)",
+        "default": 400
+      },
+      {
+        "type": "product",
+        "id": "tier_gift_product",
+        "label": "Gift product",
+        "info": "Added to the cart automatically at the threshold, removed below it."
+      },
+      {
+        "type": "text",
+        "id": "tier_gift_short",
+        "label": "Gift milestone label",
+        "default": "Free care kit"
+      },
+      {
+        "type": "number",
+        "id": "tier_top_threshold",
+        "label": "Top reward over ($)",
+        "default": 2000,
+        "info": "0 hides this milestone."
+      },
+      {
+        "type": "text",
+        "id": "tier_top_label",
+        "label": "Top reward label",
+        "default": "Free assembly"
+      },
+      {
+        "type": "header",
+        "content": "Add-ons"
+      },
+      {
+        "type": "product",
+        "id": "assembly_product",
+        "label": "Assembly service",
+        "info": "Offered after a piece of furniture is added. Free over the top reward."
+      },
+      {
+        "type": "product",
+        "id": "care_product",
+        "label": "Care kit",
+        "info": "Offered after anything else is added."
+      },
+      {
+        "type": "text",
+        "id": "furniture_types",
+        "label": "Product types that count as furniture",
+        "default": "Shelving,Seating,Beds,Tables"
+      },
+      {
+        "type": "product_list",
+        "id": "gap_products",
+        "label": "Cart: pieces that close the gap to the next reward",
+        "limit": 6
+      },
+      {
+        "type": "header",
+        "content": "Downsell"
+      },
+      {
+        "type": "product",
+        "id": "downsell_shelf",
+        "label": "Configurable shelf (offer 2 bays when it is removed)"
+      },
+      {
+        "type": "product",
+        "id": "samples_product",
+        "label": "Free sample set"
+      },
+      {
+        "type": "header",
+        "content": "First-order offer"
+      },
+      {
+        "type": "checkbox",
+        "id": "offer_enable",
+        "label": "Hold a first-order code in the cart",
+        "default": true,
+        "info": "The timer starts the first time the cart opens with something in it, is stored on the shopper's device and never restarts. Create the code under Discounts first."
+      },
+      {
+        "type": "text",
+        "id": "offer_code",
+        "label": "Discount code",
+        "default": "FIRSTHOME"
+      },
+      {
+        "type": "range",
+        "id": "offer_percent",
+        "label": "Percent off (shown only)",
+        "min": 5,
+        "max": 30,
+        "step": 1,
+        "unit": "%",
+        "default": 10
+      },
+      {
+        "type": "range",
+        "id": "offer_minutes",
+        "label": "Held for",
+        "min": 5,
+        "max": 60,
+        "step": 5,
+        "unit": "min",
+        "default": 15
+      },
+      {
+        "type": "header",
+        "content": "Exit intent"
+      },
+      {
+        "type": "checkbox",
+        "id": "exit_enable",
+        "label": "Offer free samples on exit intent (desktop, once per session)",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "exit_heading",
+        "label": "Heading",
+        "default": "Live with the wood first."
+      },
+      {
+        "type": "textarea",
+        "id": "exit_text",
+        "label": "Text",
+        "default": "Three 10 × 10 cm samples, natural, smoked and black-stained, posted free in a letterbox envelope. They arrive in 3 working days, and the shelf can wait for them."
+      },
+      {
+        "type": "text",
+        "id": "exit_button",
+        "label": "Button",
+        "default": "Order 3 free wood samples"
+      },
+      {
+        "type": "header",
+        "content": "Stock"
+      },
+      {
+        "type": "range",
+        "id": "low_stock_threshold",
+        "label": "Show \"only N left\" at or below",
+        "min": 1,
+        "max": 10,
+        "step": 1,
+        "default": 5,
+        "info": "Uses real inventory. Only tracked variants that stop selling at zero."
+      },
+      {
+        "type": "text",
+        "id": "low_stock_text",
+        "label": "Low stock text",
+        "default": "Only [count] left in [variant]."
+      }
+    ]
+  },
+  {
+    "name": "Lead times",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Working days to dispatch per finish. Variants whose Finish option matches use these values."
+      },
+      {
+        "type": "number",
+        "id": "lead_natural",
+        "label": "Natural oak",
+        "default": 3
+      },
+      {
+        "type": "number",
+        "id": "lead_smoked",
+        "label": "Smoked oak",
+        "default": 5
+      },
+      {
+        "type": "number",
+        "id": "lead_black",
+        "label": "Black-stained ash",
+        "default": 10
+      }
+    ]
+  },
+  {
+    "name": "Search & social",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon"
+      },
+      {
+        "type": "url",
+        "id": "ar_model_base",
+        "label": "AR models folder (optional)",
+        "info": "Leave empty to serve shelf-BxL-finish.glb from theme assets. If your store rejects .glb assets, upload them to Content > Files and paste the folder URL here."
+      },
+      {
+        "type": "image_picker",
+        "id": "preload_hero",
+        "label": "Homepage hero image to preload",
+        "info": "Use the same image as the hero section so it is the LCP image."
+      }
+    ]
+  }
+]

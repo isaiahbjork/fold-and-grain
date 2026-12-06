@@ -1,0 +1,122 @@
+{%- comment -%}
+  Module Shelf configurator. Params: product (the shelf, options Width / Height / Finish),
+  door_product, drawer_product (add-ons with a Finish option), heading (optional), id
+  Variant ids and prices come from Shopify; theme.js only maps choices to them.
+{%- endcomment -%}
+{%- liquid
+  assign cid = id | default: 'cfg'
+  assign first = product.selected_or_first_available_variant
+-%}
+<script type="application/json" data-config-data>
+{
+  "product": {{ product.id | json }},
+  "variants": {
+    {%- for v in product.variants -%}
+      {%- capture fk -%}{% render 'fg-finish-key', value: v.option3 %}{%- endcapture -%}
+      "{{ v.option1 | split: ' ' | first }}-{{ v.option2 | split: ' ' | first }}-{{ fk | strip }}": { "id": {{ v.id }}, "price": {{ v.price }}, "available": {{ v.available | json }} }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  },
+  {%- comment -%} Single and "Fitted set" (10% off, used when every bay has a front) variants, keyed by finish {%- endcomment -%}
+  {%- assign singles = door_product.variants | where: 'option2', 'Single' -%}
+  {%- assign sets = door_product.variants | where: 'option2', 'Fitted set' -%}
+  {%- if singles.size == 0 -%}{%- assign singles = door_product.variants -%}{%- endif -%}
+  "door": {
+    {%- for v in singles -%}
+      {%- capture fk -%}{% render 'fg-finish-key', value: v.option1 %}{%- endcapture -%}
+      "{{ fk | strip }}": { "id": {{ v.id }}, "price": {{ v.price }} }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  },
+  {%- if sets.size > 0 -%}
+  "doorSet": {
+    {%- for v in sets -%}
+      {%- capture fk -%}{% render 'fg-finish-key', value: v.option1 %}{%- endcapture -%}
+      "{{ fk | strip }}": { "id": {{ v.id }}, "price": {{ v.price }} }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  },
+  {%- endif -%}
+  {%- comment -%} Single and "Fitted set" (10% off, used when every bay has a front) variants, keyed by finish {%- endcomment -%}
+  {%- assign singles = drawer_product.variants | where: 'option2', 'Single' -%}
+  {%- assign sets = drawer_product.variants | where: 'option2', 'Fitted set' -%}
+  {%- if singles.size == 0 -%}{%- assign singles = drawer_product.variants -%}{%- endif -%}
+  "drawer": {
+    {%- for v in singles -%}
+      {%- capture fk -%}{% render 'fg-finish-key', value: v.option1 %}{%- endcapture -%}
+      "{{ fk | strip }}": { "id": {{ v.id }}, "price": {{ v.price }} }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  },
+  {%- if sets.size > 0 -%}
+  "drawerSet": {
+    {%- for v in sets -%}
+      {%- capture fk -%}{% render 'fg-finish-key', value: v.option1 %}{%- endcapture -%}
+      "{{ fk | strip }}": { "id": {{ v.id }}, "price": {{ v.price }} }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  },
+  {%- endif -%}
+  "leads": { "natural": {{ settings.lead_natural }}, "smoked": {{ settings.lead_smoked }}, "black": {{ settings.lead_black }} },
+  "transit": {{ settings.transit_days }},
+  "holidays": {{ settings.holidays | split: ',' | json }}
+}
+</script>
+<div class="config__grid" data-configurator id="{{ cid }}">
+  <div>
+    <div class="stage" data-stage>
+      {%- if product.featured_media -%}
+        {{ product.featured_media.preview_image | image_url: width: 1000 | image_tag: widths: '600,1000', sizes: '(max-width: 980px) 100vw, 58vw', class: 'stage__poster', alt: product.featured_media.alt | escape }}
+      {%- endif -%}
+      <p class="stage__hint" data-hint hidden>{% render 'icon', name: 'rotate' %} <span>Drag to turn it<span class="stage__hint-more"> · tap a cubby for a door or drawer</span></span></p>
+      <button class="chip-btn stage__load" type="button" data-load3d hidden>{% render 'icon', name: 'ar' %} View in 3D</button>
+      <div class="stage__hud">
+        <span class="stage__dims num" data-dims aria-hidden="true"></span>
+        <div class="stage__btns"><button class="chip-btn" type="button" data-ar>{% render 'icon', name: 'ar' %} View in your room</button></div>
+      </div>
+      <div class="drawing stage__scale" data-drawing id="{{ cid }}-scale" hidden>
+        <div class="drawing__head"><h2 class="drawing__t">Front elevation, to scale <span>next to a 175 cm person</span></h2><div class="unit-toggle" role="group" aria-label="Units"><button type="button" aria-pressed="true" data-unit="cm">cm</button><button type="button" aria-pressed="false" data-unit="in">in</button></div></div>
+        <div class="drawing__svg" data-elevation><p class="small muted">Every bay is 60 cm wide, every level 38 cm tall, 34 cm deep.</p></div>
+      </div>
+      <div class="stage__views" role="group" aria-label="Viewer"><button type="button" aria-pressed="true" data-view="3d">3D</button><button type="button" aria-pressed="false" data-view="scale" aria-controls="{{ cid }}-scale">To scale</button></div>
+    </div>
+  </div>
+  {%- form 'product', product, class: 'panel', data-config-form: '', novalidate: 'novalidate' -%}
+    <input type="hidden" name="id" value="{{ first.id }}" data-variant-input>
+    {%- if heading != blank -%}<div><p class="eyebrow">{{ product.title | escape }}</p><h2 class="h2">{{ heading | escape }}</h2>{%- if subheading != blank -%}<p class="edit" style="font-size:1.25rem;margin-top:12px">{{ subheading | escape }}</p>{%- endif -%}</div>{%- endif -%}
+    {%- for option in product.options_with_values -%}
+      {%- assign oi = forloop.index -%}
+      <fieldset>
+        <legend>{{ option.name | escape }} <span data-legend="{{ oi }}"></span></legend>
+        {%- if option.name == 'Finish' -%}
+          <div class="swatches">
+            {%- for value in option.values -%}
+              {%- capture fk -%}{% render 'fg-finish-key', value: value %}{%- endcapture -%}
+              <label class="swatch"><input type="radio" name="finish" value="{{ fk | strip }}"{% if option.selected_value == value %} checked{% endif %}><span class="sw"><i style="{% render 'swatch-color', value: value, as_var: true %}"></i>{{ value | escape }}</span></label>
+            {%- endfor -%}
+          </div>
+        {%- else -%}
+          <div class="seg">
+            {%- for value in option.values -%}
+              {%- assign n = value | split: ' ' | first -%}
+              <label><input type="radio" name="{% if oi == 1 %}bays{% else %}levels{% endif %}" value="{{ n }}"{% if option.selected_value == value %} checked{% endif %}><span class="opt"><span><b>{{ value | escape }}</b></span></span></label>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </fieldset>
+    {%- endfor -%}
+    <fieldset><legend>Doors and drawers <span data-fronts-sum>1 door · 1 drawer</span></legend>
+      {%- comment -%} The cubby map is drawn by the configurator script: each cubby cycles open, door, drawer. {%- endcomment -%}
+      <div class="fronts-wrap"><div class="fronts" data-fronts role="group" aria-label="Cubbies, top row first. Each tap changes open, door, drawer."></div>
+      <ul class="fronts__key small"><li><i class="k-door" aria-hidden="true"></i><span><b>Door</b> {{ door_product.price | money }}, finger-hole pull</span></li><li><i class="k-drawer" aria-hidden="true"></i><span><b>Drawer</b> {{ drawer_product.price | money }}, waxed oak runners</span></li><li class="muted">Tap a cubby here or on the shelf. Fronts fit later too.</li></ul></div>
+      <div class="fitted" data-fitted><p data-fitted-text tabindex="-1"><b>Fit every bay</b> with a door or drawer and all the fronts are 10% off.</p><button type="button" class="btn btn--ghost btn--sm" data-fit>Fit every bay</button></div>
+      <span class="visually-hidden" aria-live="polite" data-cfg-live></span>
+    </fieldset>
+    <div class="buybox">
+      <div class="buybox__price"><div><span class="visually-hidden">Price</span><span class="price-big num" data-price aria-live="polite">{{ first.price | money }}</span></div><div class="buybox__fin">or 4 × <b data-four></b> interest-free<br>or <b data-monthly></b> with Shop Pay</div></div>
+      <p class="summary-line" data-summary></p>
+      <div class="stock" data-stock><span class="dot" aria-hidden="true"></span><div><strong data-stock-title></strong><br><span data-eta aria-live="polite"></span></div></div>
+      <p class="cutoff" data-cutoff></p>
+      <label style="display:flex;gap:10px;align-items:flex-start;font-size:.9375rem"><input type="checkbox" name="whiteglove" checked style="margin-top:4px;width:18px;height:18px;accent-color:var(--walnut)"> <span><b style="font-weight:500">White-glove delivery</b> <span data-wg-note></span>: two people carry it to the room you choose and take the packaging away.</span></label>
+      <button class="btn btn--block" type="submit" data-add-config>{{ 'products.add_config' | t }}</button>
+      <div class="installments">{{ form | payment_terms }}</div>
+      {% render 'risk-row' %}
+      <p class="start-small" data-start-small hidden><span data-start-small-text></span></p>
+    </div>
+  {%- endform -%}
+</div>

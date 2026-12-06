@@ -1,0 +1,85 @@
+<section class="section" aria-labelledby="rooms-title-{{ section.id }}">
+  <div class="container">
+    <div class="section-head">
+      <div>{%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}<h2 id="rooms-title-{{ section.id }}" class="h2">{{ section.settings.heading | escape }}</h2></div>
+      <p class="lede">{{ section.settings.text }}</p>
+    </div>
+    <div class="rooms" data-rooms>
+      <div class="rooms__track" data-rooms-track tabindex="0" aria-label="Room lookbook, use the buttons below to switch rooms">
+        {%- for block in section.blocks -%}
+          <figure class="room" style="margin:0" aria-label="{{ block.settings.title | escape }}" {{ block.shopify_attributes }}>
+            {% render 'image', image: block.settings.image, sizes: '(max-width: 1440px) 100vw, 1330px', widths: '900,1600', alt: block.settings.image.alt %}
+            {%- for n in (1..3) -%}
+              {%- liquid
+                assign pkey = 'product_' | append: n
+                assign xkey = 'x_' | append: n
+                assign ykey = 'y_' | append: n
+                assign p = block.settings[pkey]
+              -%}
+              {%- if p != blank -%}
+                {%- capture hid -%}hc-{{ block.id }}-{{ n }}{%- endcapture -%}
+                {%- assign mx = block.settings[xkey] | times: 4 | divided_by: 3.0 | minus: 16.67 | round: 1 -%}
+                <button class="hotspot{% if mx < 7 or mx > 93 %} hotspot--wide{% endif %}" type="button" style="--x:{{ block.settings[xkey] }}%;--y:{{ block.settings[ykey] }}%;--mx:{{ mx }}%" aria-expanded="false" aria-controls="{{ hid }}" aria-label="{{ p.title | escape }}, {{ p.price_min | money_without_trailing_zeros | strip_html }}" data-hot data-x="{{ block.settings[xkey] }}" data-y="{{ block.settings[ykey] }}"></button>
+                <div class="hot-card" id="{{ hid }}" role="dialog" aria-label="{{ p.title | escape }}" hidden>
+                  {% render 'image', image: p.featured_media.preview_image, sizes: '84px', widths: '200', alt: '' %}
+                  <div>
+                    <h3>{{ p.title | escape }}</h3>
+                    <p class="price">{% if p.price_varies %}{% assign from_price = p.price_min | money %}{{ 'general.from' | t: price: from_price }}{% else %}{{ p.price | money }}{% endif %}</p>
+                    {%- if p.tags contains 'configurator' -%}
+                      <a class="btn btn--sm" href="{{ p.url }}">Configure</a>
+                    {%- else -%}
+                      <button class="btn btn--sm" type="button" data-quick-add="{{ p.selected_or_first_available_variant.id }}">Quick add</button>
+                      <a class="link small" href="{{ p.url }}" style="margin-left:6px">Details</a>
+                    {%- endif -%}
+                  </div>
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+            <figcaption class="room__label">{{ block.settings.title | escape }}{% if block.settings.caption != blank %} · {{ block.settings.caption | escape }}{% endif %}</figcaption>
+          </figure>
+        {%- endfor -%}
+      </div>
+      <div class="rooms__controls">
+        <div class="rooms__dots ix-tabs" role="group" aria-label="Choose a room">
+          {%- for block in section.blocks -%}<button type="button" data-room-go="{{ forloop.index0 }}" aria-current="{% if forloop.first %}true{% else %}false{% endif %}"><span class="ix-n num" aria-hidden="true">0{{ forloop.index }}</span>{{ block.settings.title | escape }}</button>{%- endfor -%}
+        </div>
+        {%- if section.settings.list_link != blank -%}<a class="link rooms__list" href="{{ section.settings.list_link }}">See every room as a list</a>{%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Shop the room",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "info": "Optional. Leave empty unless it names something the heading does not." },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Three rooms, one kit of parts." },
+    { "type": "inline_richtext", "id": "text", "label": "Text", "default": "Tap a dot to see what's in the picture and add it from there." },
+    { "type": "url", "id": "list_link", "label": "List view link", "info": "Keyboard and screen-reader friendly list of every room." }
+  ],
+  "blocks": [
+    {
+      "type": "room", "name": "Room",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image (16:9)" },
+        { "type": "text", "id": "title", "label": "Room", "default": "Living room" },
+        { "type": "text", "id": "caption", "label": "Caption", "default": "Natural oak, 3 × 4 shelf" },
+        { "type": "header", "content": "Hotspot 1" },
+        { "type": "product", "id": "product_1", "label": "Product" },
+        { "type": "range", "id": "x_1", "label": "Left (%)", "min": 0, "max": 100, "step": 1, "default": 70 },
+        { "type": "range", "id": "y_1", "label": "Top (%)", "min": 0, "max": 100, "step": 1, "default": 55 },
+        { "type": "header", "content": "Hotspot 2" },
+        { "type": "product", "id": "product_2", "label": "Product" },
+        { "type": "range", "id": "x_2", "label": "Left (%)", "min": 0, "max": 100, "step": 1, "default": 40 },
+        { "type": "range", "id": "y_2", "label": "Top (%)", "min": 0, "max": 100, "step": 1, "default": 60 },
+        { "type": "header", "content": "Hotspot 3" },
+        { "type": "product", "id": "product_3", "label": "Product" },
+        { "type": "range", "id": "x_3", "label": "Left (%)", "min": 0, "max": 100, "step": 1, "default": 20 },
+        { "type": "range", "id": "y_3", "label": "Top (%)", "min": 0, "max": 100, "step": 1, "default": 70 }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Shop the room", "blocks": [{ "type": "room" }, { "type": "room", "settings": { "title": "Bedroom", "caption": "Daybed in oat" } }, { "type": "room", "settings": { "title": "Study", "caption": "Smoked oak credenza" } }] }]
+}
+{% endschema %}

@@ -1,0 +1,328 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "button_link": "/products/module-shelf",
+        "button2_link": "#build",
+        "image": "shopify://shop_images/fg-hero-living.webp",
+        "image_mobile": "shopify://shop_images/fg-hero-living-tall.webp"
+      }
+    },
+    "usps": {
+      "type": "usp-strip",
+      "blocks": {
+        "u1": {
+          "type": "usp",
+          "settings": {
+            "icon": "oak",
+            "title": "Solid oak, not veneer",
+            "text": "22 mm boards, oiled, end grain on show."
+          }
+        },
+        "u2": {
+          "type": "usp",
+          "settings": {
+            "icon": "wedge",
+            "title": "No-tool assembly",
+            "text": "Oak wedges tap home by hand. No Allen key."
+          }
+        },
+        "u3": {
+          "type": "usp",
+          "settings": {
+            "icon": "moon",
+            "title": "100-night trial",
+            "text": "Live with it. Free collection if it isn't right."
+          }
+        },
+        "u4": {
+          "type": "usp",
+          "settings": {
+            "icon": "van",
+            "title": "Free white-glove over $1,000",
+            "text": "Two people, room of your choice, packaging gone."
+          }
+        }
+      },
+      "block_order": [
+        "u1",
+        "u2",
+        "u3",
+        "u4"
+      ]
+    },
+    "rooms": {
+      "type": "shop-the-room",
+      "blocks": {
+        "living": {
+          "type": "room",
+          "settings": {
+            "title": "Living room",
+            "caption": "Natural oak, 3 × 4 shelf",
+            "product_1": "module-shelf",
+            "x_1": 72,
+            "y_1": 58,
+            "product_2": "side-table",
+            "x_2": 93,
+            "y_2": 76,
+            "image": "shopify://shop_images/fg-room-living.webp"
+          }
+        },
+        "bedroom": {
+          "type": "room",
+          "settings": {
+            "title": "Bedroom",
+            "caption": "Daybed in oat, 2 × 3 shelf",
+            "product_1": "daybed",
+            "x_1": 50,
+            "y_1": 63,
+            "product_2": "textile-cushion",
+            "x_2": 38,
+            "y_2": 47,
+            "product_3": "side-table",
+            "x_3": 79,
+            "y_3": 62,
+            "image": "shopify://shop_images/fg-room-bedroom.webp"
+          }
+        },
+        "study": {
+          "type": "room",
+          "settings": {
+            "title": "Study",
+            "caption": "Smoked oak, 4 × 3 credenza",
+            "product_1": "module-shelf",
+            "x_1": 62,
+            "y_1": 52,
+            "product_2": "low-bench",
+            "x_2": 22,
+            "y_2": 73,
+            "product_3": "textile-cushion",
+            "x_3": 15,
+            "y_3": 59,
+            "image": "shopify://shop_images/fg-room-study.webp"
+          }
+        }
+      },
+      "block_order": [
+        "living",
+        "bedroom",
+        "study"
+      ],
+      "settings": {
+        "list_link": "/pages/rooms"
+      }
+    },
+    "configurator": {
+      "type": "shelf-configurator",
+      "settings": {
+        "product": "module-shelf",
+        "door_product": "module-door",
+        "drawer_product": "module-drawer"
+      }
+    },
+    "assembly": {
+      "type": "assembly-story",
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "title": "Stand the two sides up.",
+            "text": "They're labelled A, slots facing in. Lean them on the wall.",
+            "at": 0
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "title": "Drop the shelves into the slots.",
+            "text": "Each shelf (B) has a tenon at both ends that passes through the side.",
+            "at": 25
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "title": "Tap the oak wedges home.",
+            "text": "Push a wedge (C) through each tenon with your palm. You'll hear it click.",
+            "at": 60
+          }
+        },
+        "s4": {
+          "type": "step",
+          "settings": {
+            "title": "Hang doors and drawers.",
+            "text": "Their pins sit in the same wedge holes. Add more any time.",
+            "at": 90
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ]
+    },
+    "materials": {
+      "type": "materials",
+      "blocks": {
+        "c1": {
+          "type": "claim",
+          "settings": {
+            "big": "22 mm",
+            "text": "Solid boards throughout. No veneer, no MDF core, no plastic fixings."
+          }
+        },
+        "c2": {
+          "type": "claim",
+          "settings": {
+            "big": "FSC",
+            "text": "Certified chain of custody. The certificate number is printed on every invoice."
+          }
+        },
+        "c3": {
+          "type": "claim",
+          "settings": {
+            "big": "0 VOC",
+            "text": "Plant-based hardwax oil. Safe for a child's room the day it arrives."
+          }
+        },
+        "m1": {
+          "type": "sample",
+          "settings": {
+            "name": "Natural oak",
+            "color": "#D2A878"
+          }
+        },
+        "m2": {
+          "type": "sample",
+          "settings": {
+            "name": "Smoked oak",
+            "color": "#6E4F39"
+          }
+        },
+        "m3": {
+          "type": "sample",
+          "settings": {
+            "name": "Black ash",
+            "color": "#2E2A27"
+          }
+        },
+        "m4": {
+          "type": "sample",
+          "settings": {
+            "name": "Oat weave",
+            "color": "#C9BBA3"
+          }
+        },
+        "m5": {
+          "type": "sample",
+          "settings": {
+            "name": "Rust weave",
+            "color": "#8E4528"
+          }
+        },
+        "m6": {
+          "type": "sample",
+          "settings": {
+            "name": "Fern weave",
+            "color": "#4D5B38"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6"
+      ],
+      "settings": {
+        "sample_product": "sample-set",
+        "image": "shopify://shop_images/fg-oak-macro.webp"
+      }
+    },
+    "reviews": {
+      "type": "reviews",
+      "blocks": {
+        "r1": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "title": "Built it before the kettle boiled. Nearly.",
+            "text": "Eleven minutes by my phone timer, and that included reading the one-page sheet. The wedges really do click.",
+            "name": "Hannah K.",
+            "city": "Pittsburgh, PA",
+            "room": "living",
+            "minutes": 11,
+            "product_label": "Module Shelf 3 × 4",
+            "image": "shopify://shop_images/fg-rev-1.webp"
+          }
+        },
+        "r2": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "title": "Guest room that doesn't look like one",
+            "text": "It's a sofa 360 days a year and a proper bed when my sister visits.",
+            "name": "Marcus T.",
+            "city": "Durham, NC",
+            "room": "bedroom",
+            "minutes": 14,
+            "product_label": "Daybed, oat",
+            "image": "shopify://shop_images/fg-rev-2.webp"
+          }
+        },
+        "r3": {
+          "type": "review",
+          "settings": {
+            "stars": 3,
+            "title": "Lovely wood, one wedge was too tight",
+            "text": "One wedge would not go in by hand and I ended up tapping it with a shoe. Took 35 minutes.",
+            "name": "Daniel O.",
+            "city": "Austin, TX",
+            "room": "living",
+            "minutes": 35,
+            "product_label": "Module Shelf 4 × 5",
+            "reply_by": "Rosa, workshop lead",
+            "reply": "Sorry Daniel, that wedge came from a board that hadn't finished drying. We sent a spare set, and every batch is now test-fitted at 45% humidity."
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3"
+      ]
+    },
+    "trade": {
+      "type": "trade-band",
+      "settings": {
+        "button_link": "/pages/trade"
+      }
+    },
+    "range": {
+      "type": "featured-products",
+      "settings": {
+        "collection": "all",
+        "limit": 4
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "usps",
+    "range",
+    "configurator",
+    "rooms",
+    "assembly",
+    "materials",
+    "reviews",
+    "trade"
+  ]
+}

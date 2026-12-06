@@ -1,0 +1,31 @@
+<header class="site-header" data-header>
+  <div class="container">
+    {% render 'logo' %}
+    <nav class="nav" aria-label="Main">
+      {%- for link in section.settings.menu.links -%}
+        <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+      {%- endfor -%}
+    </nav>
+    <div class="header-actions">
+      {%- if section.settings.show_search -%}<a class="icon-btn" href="{{ routes.search_url }}" aria-label="Search">{% render 'icon', name: 'search' %}</a>{%- endif -%}
+      <a class="icon-btn" href="{{ routes.cart_url }}" data-cart-open aria-label="{{ 'accessibility.cart' | t }}" aria-haspopup="dialog">{% render 'icon', name: 'bag' %}<span class="cart-count" data-cart-count data-count="{{ cart.item_count }}" aria-hidden="true">{% if cart.item_count > 0 %}{{ cart.item_count }}{% endif %}</span></a>
+      <button class="icon-btn menu-btn" type="button" data-menu-open aria-label="{{ 'general.open_menu' | t }}" aria-expanded="false" aria-controls="mobile-nav">{% render 'icon', name: 'menu' %}</button>
+    </div>
+  </div>
+</header>
+<div class="mobile-nav" id="mobile-nav" role="dialog" aria-modal="true" aria-label="{{ 'general.menu' | t }}" hidden>
+  <div class="top">{% render 'logo' %}<button class="icon-btn" type="button" data-menu-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button></div>
+  <nav aria-label="Mobile">{%- for link in section.settings.menu.links -%}<a href="{{ link.url }}">{{ link.title | escape }}</a>{%- endfor -%}</nav>
+  {%- if section.settings.mobile_note != blank -%}<p class="muted small" style="margin-top:auto">{{ section.settings.mobile_note }}</p>{%- endif -%}
+</div>
+{% schema %}
+{
+  "name": "Header",
+  "class": "header-wrapper",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
+    { "type": "checkbox", "id": "show_search", "label": "Show search", "default": false },
+    { "type": "inline_richtext", "id": "mobile_note", "label": "Mobile menu footnote", "default": "Showrooms in Grand Rapids and Brooklyn." }
+  ]
+}
+{% endschema %}

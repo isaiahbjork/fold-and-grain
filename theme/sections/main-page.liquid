@@ -1,0 +1,5 @@
+<section class="page-hero container">{%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}<h1 class="h1">{{ page.title | escape }}</h1></section>
+<section class="container section--tight"><div class="rte" style="max-width:68ch">{{ page.content }}</div></section>
+{% schema %}
+{ "name": "Page", "settings": [{ "type": "text", "id": "eyebrow", "label": "Eyebrow", "info": "Optional. Leave empty unless it names something the title does not." }] }
+{% endschema %}

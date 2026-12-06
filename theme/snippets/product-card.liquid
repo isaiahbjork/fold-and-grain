@@ -1,0 +1,34 @@
+{%- comment -%} Product card. Params: product {%- endcomment -%}
+{%- liquid
+  assign rooms = ''
+  for tag in product.tags
+    if tag contains 'room:'
+      assign rooms = rooms | append: ' ' | append: tag | remove: 'room:'
+    endif
+  endfor
+-%}
+<article class="card" data-room-tags="{{ rooms | strip }}">
+  <div class="card__img">
+    {% render 'image', image: product.featured_media.preview_image, sizes: '(max-width: 760px) 50vw, 25vw', widths: '400,600,1000', alt: product.featured_media.alt %}
+    {%- liquid
+      assign badge = product.metafields.fold.badge
+      for tag in product.tags
+        if tag contains "badge:"
+          assign badge = tag | remove_first: "badge:"
+        endif
+      endfor
+    -%}
+    {%- if badge != blank -%}<span class="badge">{{ badge | escape }}</span>{%- endif -%}
+  </div>
+  {%- assign finish_option = product.options_with_values | where: 'name', 'Finish' | first -%}
+  {%- if finish_option -%}
+    <div class="dots" role="img" aria-label="{{ finish_option.values.size }} finishes">
+      {%- for v in finish_option.values -%}{% render 'swatch-color', value: v %}{%- endfor -%}
+    </div>
+  {%- endif -%}
+  <h3><a href="{{ product.url }}">{{ product.title | escape }}</a></h3>
+  <p class="price" style="margin:0">
+    {%- if product.price_varies -%}{%- assign from_price = product.price_min | money -%}{{ 'general.from' | t: price: from_price }}{%- else -%}{{ product.price | money }}{%- endif -%}
+  </p>
+  {%- if product.metafields.fold.tagline != blank -%}<p class="small muted" style="margin:0">{{ product.metafields.fold.tagline }}</p>{%- endif -%}
+</article>

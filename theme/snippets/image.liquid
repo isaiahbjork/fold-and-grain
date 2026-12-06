@@ -1,0 +1,18 @@
+{%- comment -%}
+  Responsive image. Params: image, sizes, widths (comma list), alt, class, priority (true = eager + high priority)
+{%- endcomment -%}
+{%- liquid
+  assign w = widths | default: '600,1000,1600'
+  assign img_alt = alt | default: image.alt | escape
+  assign loading = 'lazy'
+  assign fetch = 'auto'
+  if priority
+    assign loading = 'eager'
+    assign fetch = 'high'
+  endif
+-%}
+{%- if image != blank -%}
+  {{ image | image_url: width: 1600 | image_tag: widths: w, sizes: sizes, alt: img_alt, class: class, loading: loading, fetchpriority: fetch }}
+{%- else -%}
+  {{ 'product-1' | placeholder_svg_tag: 'placeholder' }}
+{%- endif -%}

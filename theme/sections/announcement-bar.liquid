@@ -1,0 +1,12 @@
+{%- if section.settings.text != blank -%}
+<div class="announce"><div class="container"><p style="margin:0">{{ section.settings.text }}</p></div></div>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Announcement bar",
+  "settings": [
+    { "type": "inline_richtext", "id": "text", "label": "Text", "default": "Free white-glove delivery over $1,000 · 100-night trial · <a href=\"/pages/materials#samples\">Free samples</a>" }
+  ],
+  "presets": [{ "name": "Announcement bar" }]
+}
+{% endschema %}

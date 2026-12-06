@@ -1,0 +1,20 @@
+{
+  "sections": {
+    "main": { "type": "main-page", "settings": {} },
+    "form": {
+      "type": "contact-form",
+      "settings": { "heading": "Apply in two minutes", "form_name": "Trade application", "button": "Send application" },
+      "blocks": {
+        "name": { "type": "text", "settings": { "label": "Full name", "autocomplete": "name", "required": true } },
+        "company": { "type": "text", "settings": { "label": "Studio or company", "autocomplete": "organization", "required": true } },
+        "email": { "type": "text", "settings": { "label": "Work email", "input_type": "email", "autocomplete": "email", "required": true } },
+        "site": { "type": "text", "settings": { "label": "Website or portfolio", "input_type": "url", "autocomplete": "url", "required": false, "hint": "Helps us approve you faster." } },
+        "phone": { "type": "text", "settings": { "label": "Phone", "input_type": "tel", "autocomplete": "tel", "required": false, "hint": "Only if you'd rather your rep called than emailed." } },
+        "type": { "type": "select", "settings": { "label": "Type of practice", "options": "Residential interiors\nHospitality\nArchitecture\nWorkplace\nHome staging", "required": true } },
+        "project": { "type": "textarea", "settings": { "label": "Current project", "required": false, "full": true } }
+      },
+      "block_order": ["name", "company", "email", "site", "phone", "type", "project"]
+    }
+  },
+  "order": ["main", "form"]
+}

@@ -1,0 +1,8 @@
+<section class="container not-found"><div class="split" style="align-items:center">
+  <div><p class="eyebrow">404</p><h1 class="h1">{{ 'templates.404.title' | t }}</h1><p class="lede" style="margin-top:16px">{{ 'templates.404.text' | t }}</p>
+    <div class="hero__ctas"><a class="btn" href="{{ routes.root_url }}">{{ 'templates.404.cta' | t }}</a><a class="btn btn--ghost" href="{{ routes.all_products_collection_url }}">Shop the range</a></div></div>
+  <div>{% render 'empty-bay' %}</div>
+</div></section>
+{% schema %}
+{ "name": "404", "settings": [] }
+{% endschema %}

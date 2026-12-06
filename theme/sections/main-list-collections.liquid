@@ -1,0 +1,9 @@
+<section class="page-hero container"><h1 class="h1">{{ section.settings.heading | escape }}</h1></section>
+<section class="container" style="padding-bottom:96px"><div class="cards">
+  {%- for collection in collections -%}
+    <article class="card"><div class="card__img">{% render 'image', image: collection.featured_image, sizes: '25vw', widths: '400,800' %}</div><h3><a href="{{ collection.url }}">{{ collection.title | escape }}</a></h3><p class="price" style="margin:0">{{ 'collections.count' | t: count: collection.products_count }}</p></article>
+  {%- endfor -%}
+</div></section>
+{% schema %}
+{ "name": "Collections list", "settings": [{ "type": "text", "id": "heading", "label": "Heading", "default": "Shop by room." }] }
+{% endschema %}

@@ -1,0 +1,39 @@
+<section class="assembly" data-assembly aria-labelledby="asm-title-{{ section.id }}">
+  <div class="container"><div class="assembly__pin" data-assembly-pin>
+    <div>
+      {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+      <h2 id="asm-title-{{ section.id }}" class="h2">{{ section.settings.heading | newline_to_br }}</h2>
+      <p class="assembly__timer" aria-hidden="true" data-timer>0:00</p>
+      <ol data-steps>
+        {%- for block in section.blocks -%}
+          <li data-at="{{ block.settings.at | divided_by: 100.0 }}" {{ block.shopify_attributes }}><b>{{ block.settings.title | escape }}</b><span>{{ block.settings.text | escape }}</span></li>
+        {%- endfor -%}
+      </ol>
+    </div>
+    <div class="assembly__art">{% render 'iso-assembly' %}<div class="iso-legend"><span>A · Side panel ×2</span><span>B · Shelf ×4</span><span>C · Oak wedge ×8</span></div></div>
+  </div></div>
+</section>
+{% schema %}
+{
+  "name": "Assembly story",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "info": "Optional. Leave empty unless it names something the heading does not." },
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "Ten minutes.\nNo tools." },
+    { "type": "paragraph", "content": "Scrolling pins this section and draws the shelf together while a timer counts to 10:00. With reduced motion it shows the finished drawing and every step." }
+  ],
+  "blocks": [
+    { "type": "step", "name": "Step", "settings": [
+      { "type": "text", "id": "title", "label": "Title", "default": "Stand the two sides up." },
+      { "type": "text", "id": "text", "label": "Text", "default": "They're labelled A, slots facing in." },
+      { "type": "range", "id": "at", "label": "Highlights at (% of scroll)", "min": 0, "max": 100, "step": 5, "default": 0 }
+    ] }
+  ],
+  "presets": [{ "name": "Assembly story", "blocks": [
+    { "type": "step", "settings": { "title": "Stand the two sides up.", "text": "They're labelled A, slots facing in. Lean them on the wall.", "at": 0 } },
+    { "type": "step", "settings": { "title": "Drop the shelves into the slots.", "text": "Each shelf (B) has a tenon at both ends that passes through the side.", "at": 25 } },
+    { "type": "step", "settings": { "title": "Tap the oak wedges home.", "text": "Push a wedge (C) through each tenon with your palm. You'll hear it click.", "at": 60 } },
+    { "type": "step", "settings": { "title": "Hang doors and drawers.", "text": "Their pins sit in the same wedge holes. Add more any time.", "at": 90 } }
+  ] }]
+}
+{% endschema %}

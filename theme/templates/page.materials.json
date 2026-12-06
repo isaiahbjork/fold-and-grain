@@ -1,0 +1,95 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {}
+    },
+    "materials": {
+      "type": "materials",
+      "blocks": {
+        "c1": {
+          "type": "claim",
+          "settings": {
+            "big": "22 mm",
+            "text": "Solid boards throughout. No veneer, no MDF core, no plastic fixings."
+          }
+        },
+        "m1": {
+          "type": "sample",
+          "settings": {
+            "name": "Natural oak",
+            "color": "#D2A878"
+          }
+        },
+        "m2": {
+          "type": "sample",
+          "settings": {
+            "name": "Smoked oak",
+            "color": "#6E4F39"
+          }
+        },
+        "m3": {
+          "type": "sample",
+          "settings": {
+            "name": "Black ash",
+            "color": "#2E2A27"
+          }
+        },
+        "c2": {
+          "type": "claim",
+          "settings": {
+            "big": "FSC",
+            "text": "Certified white oak from two mills in Pennsylvania and Wisconsin, with the paperwork for every batch."
+          }
+        },
+        "c3": {
+          "type": "claim",
+          "settings": {
+            "big": "0 VOC",
+            "text": "Plant-based hardwax oil. Safe for a child's room the day it arrives."
+          }
+        },
+        "m4": {
+          "type": "sample",
+          "settings": {
+            "name": "Oat weave",
+            "color": "#C9BBA3"
+          }
+        },
+        "m5": {
+          "type": "sample",
+          "settings": {
+            "name": "Rust weave",
+            "color": "#8E4528"
+          }
+        },
+        "m6": {
+          "type": "sample",
+          "settings": {
+            "name": "Fern weave",
+            "color": "#4D5B38"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6"
+      ],
+      "settings": {
+        "sample_product": "sample-set",
+        "image": "shopify://shop_images/fg-oak-macro.webp"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "materials"
+  ]
+}

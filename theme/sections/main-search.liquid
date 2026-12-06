@@ -1,0 +1,19 @@
+<section class="page-hero container">
+  <h1 class="h1">{{ 'templates.search.title' | t }}</h1>
+  <form action="{{ routes.search_url }}" method="get" role="search" class="field" style="max-width:560px;margin-top:24px">
+    <label for="q">Search the shop</label>
+    <div style="display:flex;gap:8px"><input id="q" type="search" name="q" value="{{ search.terms | escape }}"><button class="btn" type="submit">Search</button></div>
+  </form>
+</section>
+<section class="container" style="padding-bottom:96px">
+  {%- if search.performed -%}
+    {%- if search.results_count > 0 -%}
+      <div class="cards">{%- for item in search.results -%}{%- if item.object_type == 'product' -%}{% render 'product-card', product: item %}{%- else -%}<article class="card"><h3><a href="{{ item.url }}">{{ item.title | escape }}</a></h3></article>{%- endif -%}{%- endfor -%}</div>
+    {%- else -%}
+      <div class="empty">{% render 'empty-bay' %}<p>{{ 'templates.search.no_results' | t: terms: search.terms }}</p></div>
+    {%- endif -%}
+  {%- endif -%}
+</section>
+{% schema %}
+{ "name": "Search", "settings": [] }
+{% endschema %}

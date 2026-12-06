@@ -1,0 +1,156 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": {
+          "type": "title"
+        },
+        "buy": {
+          "type": "buy_box"
+        },
+        "desc": {
+          "type": "description"
+        },
+        "faq1": {
+          "type": "faq",
+          "settings": {
+            "question": "How long does assembly take?",
+            "answer": "<p>Under a minute for the Side Table, three for the Low Bench, fifteen for the Daybed. No tools.</p>"
+          }
+        },
+        "faq2": {
+          "type": "faq",
+          "settings": {
+            "question": "How does the 100-night trial work?",
+            "answer": "<p>If it isn't right, we collect it free, flat-packed, and refund you in full.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "buy",
+        "desc",
+        "faq1",
+        "faq2"
+      ]
+    },
+    "reviews": {
+      "type": "reviews",
+      "blocks": {
+        "r1": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "title": "Guest room that doesn't look like one",
+            "text": "It's a sofa 360 days a year and a proper bed when my sister visits. The mattress is firmer than I expected, in a good way. Covers survived a red wine incident.",
+            "name": "Marcus T.",
+            "city": "Durham, NC",
+            "room": "bedroom",
+            "minutes": 14,
+            "product_label": "Daybed, oat",
+            "image": "shopify://shop_images/fg-rev-2.webp"
+          }
+        },
+        "r2": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "title": "The smoked frame is the star",
+            "text": "Darker and richer than the photos. Oat covers against smoked oak look expensive. Ten minutes to build, mattress unrolled overnight.",
+            "name": "Hana Y.",
+            "city": "San Jose, CA",
+            "room": "bedroom",
+            "minutes": 11,
+            "product_label": "Daybed, oat, smoked"
+          }
+        },
+        "r3": {
+          "type": "review",
+          "settings": {
+            "stars": 4,
+            "title": "Mark the floor under the legs",
+            "text": "Solid and good looking. Wet boots left a mark on the oil the first week; a coat of the care kit fixed it. Use a tray in winter.",
+            "name": "Chris V.",
+            "city": "Burlington, VT",
+            "room": "entry",
+            "minutes": 5,
+            "product_label": "Low Bench, natural",
+            "reply_by": "Rosa, workshop lead",
+            "reply": "Good advice, Chris. Oiled oak wants a re-coat after a wet first month; we now put a note about that in the bench box."
+          }
+        },
+        "r4": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "title": "Shoes underneath, keys on top",
+            "text": "Four minutes. The stretcher underneath is exactly the right height for boots. It has taken a toddler using it as a stage without a wobble.",
+            "name": "Priya S.",
+            "city": "Minneapolis, MN",
+            "room": "entry",
+            "minutes": 4,
+            "product_label": "Low Bench, natural"
+          }
+        },
+        "r5": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "title": "Bedside, lamp, books, done",
+            "text": "Height is right next to a normal bed. Smoked oak looks great next to gray linen. Takes a hot mug without a ring.",
+            "name": "Joel R.",
+            "city": "Pittsburgh, PA",
+            "room": "bedroom",
+            "minutes": 0,
+            "product_label": "Side Table, smoked"
+          }
+        },
+        "r6": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "title": "Rust is the color of the year in our house",
+            "text": "Heavy weave, not see-through, and it washed without shrinking. The fern one is darker than the swatch on my screen; the free sample was spot on.",
+            "name": "Sam A.",
+            "city": "Denver, CO",
+            "room": "living",
+            "minutes": 0,
+            "product_label": "Textile Cushion ×3"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4",
+        "r5",
+        "r6"
+      ]
+    },
+    "pairs": {
+      "type": "product-pairs",
+      "settings": {
+        "heading": "Pairs with",
+        "products": [
+          "oil-care-kit",
+          "textile-cushion",
+          "wall-anchor-kit"
+        ]
+      }
+    },
+    "recent": {
+      "type": "recently-viewed",
+      "settings": {
+        "heading": "Recently viewed"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "pairs",
+    "reviews",
+    "recent"
+  ]
+}

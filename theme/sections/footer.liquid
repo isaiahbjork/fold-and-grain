@@ -1,0 +1,47 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="newsletter">
+        {%- form 'customer', id: 'footer-newsletter' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <label for="nl-email">{{ 'newsletter.label' | t }}</label>
+          <div style="display:flex;gap:8px;margin-top:14px">
+            <input id="nl-email" type="email" name="contact[email]" autocomplete="email" placeholder="you@example.com" required aria-describedby="nl-note">
+            <button class="btn btn--light" type="submit">{{ 'newsletter.button' | t }}</button>
+          </div>
+          {%- if form.posted_successfully? -%}
+            <p id="nl-note" class="form-msg" role="status">{{ 'newsletter.success' | t }}</p>
+          {%- elsif form.errors -%}
+            <p id="nl-note" role="alert">{{ form.errors | default_errors }}</p>
+          {%- else -%}
+            <p id="nl-note">{{ 'newsletter.note' | t }}</p>
+          {%- endif -%}
+        {%- endform -%}
+      </div>
+      {%- for block in section.blocks -%}
+        <div {{ block.shopify_attributes }}>
+          {%- case block.type -%}
+            {%- when 'menu' -%}
+              <h2>{{ block.settings.heading | escape }}</h2>
+              <ul>{%- for link in block.settings.menu.links -%}<li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>{%- endfor -%}</ul>
+            {%- when 'showrooms' -%}
+              <h2>{{ block.settings.heading | escape }}</h2>
+              <div class="footer-address">{{ block.settings.text }}</div>
+          {%- endcase -%}
+        </div>
+      {%- endfor -%}
+    </div>
+    <div class="footer-base"><span>© {{ 'now' | date: '%Y' }} {{ shop.name }}</span><span>{%- for link in section.settings.legal.links -%}<a href="{{ link.url }}">{{ link.title }}</a>{% unless forloop.last %} · {% endunless %}{%- endfor -%}</span></div>
+  </div>
+</footer>
+{% schema %}
+{
+  "name": "Footer",
+  "max_blocks": 4,
+  "settings": [{ "type": "link_list", "id": "legal", "label": "Legal menu", "default": "footer" }],
+  "blocks": [
+    { "type": "menu", "name": "Menu", "settings": [{ "type": "text", "id": "heading", "label": "Heading", "default": "Shop" }, { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" }] },
+    { "type": "showrooms", "name": "Showrooms", "settings": [{ "type": "text", "id": "heading", "label": "Heading", "default": "Showrooms" }, { "type": "richtext", "id": "text", "label": "Addresses", "default": "<p><strong>Grand Rapids, MI</strong><br>412 Ionia Ave SW<br>Tue–Sat 10 am–6 pm</p><p><strong>Brooklyn, NY</strong><br>88 Commerce St<br>Wed–Sun 11 am–7 pm</p>" }] }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,18 @@
+{
+  "general": { "page": "Page {{ page }}", "from": "From {{ price }}", "close": "Close", "menu": "Menu", "open_menu": "Open menu" },
+  "accessibility": { "skip": "Skip to content", "cart": "Open cart", "rating": "Rated {{ rating }} out of 5", "unit_price_separator": "per" },
+  "products": {
+    "add_to_cart": "Add to cart", "add_config": "Add configuration to cart", "sold_out": "Sold out", "quantity": "Quantity",
+    "in_stock": "In stock, ships in {{ days }} days.", "made_to_order": "Finished to order, ships in {{ days }} working days.",
+    "arrives_by": "Arrives by {{ date }}", "monthly": "or {{ price }}/mo for 12 months at 0% APR"
+  },
+  "cart": {
+    "title": "Your cart", "empty": "An empty bay.", "empty_text": "Nothing in your cart yet. Most people start with a shelf, or with free samples.",
+    "subtotal": "Subtotal", "checkout": "Check out as guest", "remove": "Remove", "gift": "Is this a gift?", "gift_note": "Gift note",
+    "hide_prices": "Leave prices off the delivery note", "complete_room": "Complete the room", "free_wg_left": "Add {{ amount }} for free white-glove delivery.",
+    "free_wg_done": "Free white-glove delivery unlocked."
+  },
+  "collections": { "all": "All", "count": { "one": "{{ count }} piece", "other": "{{ count }} pieces" }, "empty": "Nothing for that room yet." },
+  "templates": { "404": { "title": "This page moved house.", "text": "Unlike our furniture, it didn't come back together.", "cta": "Back to the homepage" }, "search": { "title": "Search", "no_results": "No results for “{{ terms }}”. Try “shelf”, “oak” or “daybed”." } },
+  "newsletter": { "label": "A letter from the workshop, once a month.", "button": "Sign up", "note": "New finishes, restock dates, the odd care tip. Never a countdown sale.", "success": "Thanks. The first letter goes out on the 1st." }
+}

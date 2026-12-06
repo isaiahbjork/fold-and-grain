@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="{{ settings.color_linen }}">
+  <link rel="canonical" href="{{ canonical_url }}">
+  {%- if settings.favicon != blank -%}<link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64 }}">{%- endif -%}
+  <title>{{ page_title }}{% if current_page != 1 %} – {{ 'general.page' | t: page: current_page }}{% endif %}{% unless page_title contains shop.name %} · {{ shop.name }}{% endunless %}</title>
+  {%- if page_description -%}<meta name="description" content="{{ page_description | escape }}">{%- endif -%}
+  {% render 'meta-tags' %}
+  {{ 'CabinetGrotesk-800.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+  {%- if template.name == 'index' and settings.preload_hero != blank -%}
+    <link rel="preload" as="image" href="{{ settings.preload_hero | image_url: width: 1600 }}" imagesrcset="{{ settings.preload_hero | image_url: width: 1000 }} 1000w, {{ settings.preload_hero | image_url: width: 1600 }} 1600w, {{ settings.preload_hero | image_url: width: 2400 }} 2400w" imagesizes="100vw" fetchpriority="high" media="(min-width: 761px)">
+  {%- endif -%}
+  {{ 'theme.css' | asset_url | stylesheet_tag }}
+  <style>
+    :root {
+      --linen: {{ settings.color_linen }}; --charcoal: {{ settings.color_charcoal }}; --oak: {{ settings.color_oak }};
+      --walnut: {{ settings.color_walnut }}; --moss: {{ settings.color_moss }};
+    }
+  </style>
+  <script>
+    window.FG = {
+      routes: { cart: {{ routes.cart_url | json }}, cartAdd: {{ routes.cart_add_url | json }}, cartChange: {{ routes.cart_change_url | json }}, cartUpdate: {{ routes.cart_update_url | json }}, checkout: '/checkout' },
+      money: {{ shop.money_format | json }},
+      freeWhiteGlove: {{ settings.free_whiteglove_threshold | times: 100 | json }},
+      whiteGloveFee: {{ settings.whiteglove_fee | times: 100 | json }},
+      cutoffHour: {{ settings.cutoff_hour | json }},
+      modelBase: {{ settings.ar_model_base | json }},
+      assets: { texture: {{ 'oak-natural.jpg' | asset_url | split: 'oak-natural.jpg' | first | json }} },
+      upsell: {{ settings.upsell_collection.products | map: 'handle' | json }},
+      delivery: { cutoffHour: {{ settings.cutoff_hour | json }}, tz: {{ settings.cutoff_timezone | json }}, transit: {{ settings.transit_days | json }}, holidays: {{ settings.holidays | split: ',' | json }}, leads: { natural: {{ settings.lead_natural | json }}, smoked: {{ settings.lead_smoked | json }}, black: {{ settings.lead_black | json }} } },
+      lowStockText: {{ settings.low_stock_text | json }},
+      commerce: {
+        tiers: [
+          {%- if settings.tier_gift_product != blank -%}{ "at": {{ settings.tier_gift_threshold | json }}, "kind": "gift", "label": {{ settings.tier_gift_product.title | append: ', free' | json }}, "short": {{ settings.tier_gift_short | json }}, "handle": {{ settings.tier_gift_product.handle | json }} },{%- endif -%}
+          { "at": {{ settings.free_whiteglove_threshold | json }}, "kind": "ship", "label": "White-glove delivery, free", "short": "Free white-glove" }
+          {%- if settings.tier_top_threshold > 0 -%},{ "at": {{ settings.tier_top_threshold | json }}, "kind": "assembly", "label": {{ settings.tier_top_label | json }}, "short": {{ settings.tier_top_label | json }}, "handle": {{ settings.assembly_product.handle | json }} }{%- endif -%}
+        ],
+        offer: { "on": {{ settings.offer_enable | json }}, "code": {{ settings.offer_code | json }}, "pct": {{ settings.offer_percent | json }}, "minutes": {{ settings.offer_minutes | json }} },
+        assembly: {{ settings.assembly_product.handle | json }}, care: {{ settings.care_product.handle | json }},
+        samples: {{ settings.samples_product.handle | json }}, shelf: {{ settings.downsell_shelf.handle | json }},
+        furnitureTypes: {{ settings.furniture_types | json }},
+        gapPicks: {{ settings.gap_products | map: 'handle' | json }},
+        exit: { "on": {{ settings.exit_enable | json }} }
+      },
+      cp: {
+        {%- capture cp -%}
+          {%- render 'fg-product-json', p: settings.tier_gift_product -%}|{%- render 'fg-product-json', p: settings.assembly_product -%}|{%- render 'fg-product-json', p: settings.care_product -%}|{%- render 'fg-product-json', p: settings.samples_product -%}
+          {%- for gp in settings.gap_products -%}|{%- render 'fg-product-json', p: gp -%}{%- endfor -%}
+          {%- for up in settings.upsell_collection.products limit: 4 -%}|{%- render 'fg-product-json', p: up -%}{%- endfor -%}
+        {%- endcapture -%}
+        {%- assign cp_parts = cp | split: '|' -%}{%- assign cp_out = '' -%}
+        {%- for x in cp_parts -%}{%- assign t = x | strip -%}{%- if t != blank -%}{%- if cp_out != '' -%}{%- assign cp_out = cp_out | append: ',' -%}{%- endif -%}{%- assign cp_out = cp_out | append: t -%}{%- endif -%}{%- endfor -%}
+        {{- cp_out -}}
+      },
+      shelf: { variants: [
+        {%- for v in settings.downsell_shelf.variants -%}{ "id": {{ v.id }}, "price": {{ v.price }}, "options": {{ v.options | json }} }{% unless forloop.last %},{% endunless %}{%- endfor -%}
+      ] }
+    };
+  </script>
+  {% render 'fg-importmap' %}
+  <script src="{{ 'theme.js' | asset_url }}" type="module"></script>
+  {{ content_for_header }}
+</head>
+<body class="template-{{ template.name }}">
+  <a class="skip-link" href="#main">{{ 'accessibility.skip' | t }}</a>
+  {% sections 'header-group' %}
+  <main id="main" tabindex="-1">
+    {{ content_for_layout }}
+  </main>
+  {% sections 'footer-group' %}
+  {% render 'cart-drawer' %}
+  {%- if settings.exit_enable and settings.samples_product != blank -%}{% render 'exit-offer' %}{%- endif -%}
+  <span class="visually-hidden" aria-live="polite" data-cart-live></span>
+</body>
+</html>

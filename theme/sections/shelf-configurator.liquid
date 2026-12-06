@@ -1,0 +1,30 @@
+{%- liquid
+  assign p = section.settings.product
+  if p == blank
+    assign p = all_products['module-shelf']
+  endif
+  assign door = section.settings.door_product | default: all_products['module-door']
+  assign drawer = section.settings.drawer_product | default: all_products['module-drawer']
+-%}
+<section class="config section" id="build" aria-label="{{ section.settings.heading | escape }}">
+  <div class="container">
+    {%- if p != blank -%}
+      {% render 'configurator', product: p, door_product: door, drawer_product: drawer, heading: section.settings.heading, subheading: section.settings.subheading, id: section.id %}
+    {%- else -%}
+      <p class="notice">Choose the Module Shelf product in this section's settings.</p>
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Shelf configurator",
+  "settings": [
+    { "type": "product", "id": "product", "label": "Shelf product", "info": "Needs options Width (\"2 bays\"…), Height (\"3 levels\"…) and Finish." },
+    { "type": "product", "id": "door_product", "label": "Door add-on product" },
+    { "type": "product", "id": "drawer_product", "label": "Drawer add-on product" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Build your shelf." },
+    { "type": "text", "id": "subheading", "label": "Editorial line", "default": "Every bay is 60 cm. Every level is 38 cm. The rest is up to you." }
+  ],
+  "presets": [{ "name": "Shelf configurator" }]
+}
+{% endschema %}
