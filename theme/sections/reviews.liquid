@@ -1,7 +1,8 @@
 {%- comment -%}
   Photo reviews. The score comes from the reviews.rating / reviews.rating_count metafields that reviews apps write
-  (this page's product, or the product picked here) and stays hidden at zero. The assembly stat shows only when filled
-  in from real data. Cards are hand-picked reviews; an app block can sit beside them.
+  (this page's product, or the product picked here). The assembly stat shows only when filled in from real data.
+  Cards are reviews the merchant adds in the editor; a reviews app block can sit beside them. With no score and no
+  cards the section renders nothing, so a new store shows no reviews at all.
 {%- endcomment -%}
 {%- liquid
   assign rated = product
@@ -10,7 +11,12 @@
   endif
   assign rating = rated.metafields.reviews.rating.value
   assign rating_count = rated.metafields.reviews.rating_count.value | default: 0
+  assign has_reviews = false
+  if rating_count > 0 or section.blocks.size > 0
+    assign has_reviews = true
+  endif
 -%}
+{%- if has_reviews -%}
 <section class="section" style="background:var(--linen-2)" aria-labelledby="rev-title-{{ section.id }}" data-reviews>
   <div class="container">
     <div class="section-head">
@@ -47,6 +53,7 @@
     {%- if section.settings.footnote != blank -%}<p class="small muted" style="margin-top:24px">{{ section.settings.footnote }}</p>{%- endif -%}
   </div>
 </section>
+{%- endif -%}
 {% schema %}
 {
   "name": "Photo reviews",
@@ -63,19 +70,19 @@
     { "type": "review", "name": "Review", "settings": [
       { "type": "image_picker", "id": "image", "label": "Customer photo" },
       { "type": "range", "id": "stars", "label": "Stars", "min": 1, "max": 5, "step": 1, "default": 5 },
-      { "type": "text", "id": "title", "label": "Title", "default": "Built it before the kettle boiled. Nearly." },
-      { "type": "textarea", "id": "text", "label": "Review", "default": "Eleven minutes by my phone timer, and that included reading the one-page sheet." },
-      { "type": "text", "id": "name", "label": "Name", "default": "Hannah K." },
-      { "type": "text", "id": "city", "label": "City", "default": "Pittsburgh, PA" },
+      { "type": "text", "id": "title", "label": "Title" },
+      { "type": "textarea", "id": "text", "label": "Review" },
+      { "type": "text", "id": "name", "label": "Name" },
+      { "type": "text", "id": "city", "label": "City" },
       { "type": "checkbox", "id": "verified", "label": "Verified buyer", "info": "Tick only when the order is on record.", "default": false },
       { "type": "select", "id": "room", "label": "Room", "default": "living", "options": [{ "value": "living", "label": "Living room" }, { "value": "bedroom", "label": "Bedroom" }, { "value": "study", "label": "Study" }, { "value": "entry", "label": "Entryway" }] },
-      { "type": "number", "id": "minutes", "label": "Assembly minutes", "default": 11 },
+      { "type": "number", "id": "minutes", "label": "Assembly minutes" },
       { "type": "text", "id": "product_label", "label": "Product bought" },
       { "type": "header", "content": "Our reply (always reply under 4 stars)" },
       { "type": "text", "id": "reply_by", "label": "Reply from", "default": "Fold & Grain" },
       { "type": "textarea", "id": "reply", "label": "Reply" }
     ] }
   ],
-  "presets": [{ "name": "Photo reviews", "blocks": [{ "type": "review" }, { "type": "review", "settings": { "room": "bedroom", "title": "Guest room that doesn't look like one", "name": "Marcus T.", "city": "Durham, NC", "minutes": 14 } }, { "type": "review", "settings": { "stars": 3, "title": "Lovely wood, one wedge was too tight", "name": "Daniel O.", "city": "Austin, TX", "minutes": 35, "reply_by": "Rosa, workshop lead", "reply": "Sorry Daniel. We sent a spare set and now test-fit every batch at 45% humidity." } }] }]
+  "presets": [{ "name": "Photo reviews" }]
 }
 {% endschema %}

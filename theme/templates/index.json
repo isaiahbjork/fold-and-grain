@@ -250,56 +250,8 @@
     },
     "reviews": {
       "type": "reviews",
-      "blocks": {
-        "r1": {
-          "type": "review",
-          "settings": {
-            "stars": 5,
-            "title": "Built it before the kettle boiled. Nearly.",
-            "text": "Eleven minutes by my phone timer, and that included reading the one-page sheet. The wedges really do click.",
-            "name": "Hannah K.",
-            "city": "Pittsburgh, PA",
-            "room": "living",
-            "minutes": 11,
-            "product_label": "Module Shelf 3 × 4",
-            "image": "shopify://shop_images/fg-rev-1.webp"
-          }
-        },
-        "r2": {
-          "type": "review",
-          "settings": {
-            "stars": 5,
-            "title": "Guest room that doesn't look like one",
-            "text": "It's a sofa 360 days a year and a proper bed when my sister visits.",
-            "name": "Marcus T.",
-            "city": "Durham, NC",
-            "room": "bedroom",
-            "minutes": 14,
-            "product_label": "Daybed, oat",
-            "image": "shopify://shop_images/fg-rev-2.webp"
-          }
-        },
-        "r3": {
-          "type": "review",
-          "settings": {
-            "stars": 3,
-            "title": "Lovely wood, one wedge was too tight",
-            "text": "One wedge would not go in by hand and I ended up tapping it with a shoe. Took 35 minutes.",
-            "name": "Daniel O.",
-            "city": "Austin, TX",
-            "room": "living",
-            "minutes": 35,
-            "product_label": "Module Shelf 4 × 5",
-            "reply_by": "Rosa, workshop lead",
-            "reply": "Sorry Daniel, that wedge came from a board that hadn't finished drying. We sent a spare set, and every batch is now test-fitted at 45% humidity."
-          }
-        }
-      },
-      "block_order": [
-        "r1",
-        "r2",
-        "r3"
-      ]
+      "blocks": {},
+      "block_order": []
     },
     "trade": {
       "type": "trade-band",
