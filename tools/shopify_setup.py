@@ -11,8 +11,8 @@ from collections import OrderedDict
 
 STORE = "fold-and-grain-demo.myshopify.com"
 THEME_ID = "gid://shopify/OnlineStoreTheme/162628567111"
-CLI = os.environ.get("SHOPIFY_CLI", "shopify")  # path to the Shopify CLI
-ENV = dict(os.environ, CI="1")
+CLI = "/private/tmp/claude-501/s/502935494231/scratchpad/shopcli/node_modules/.bin/shopify"
+ENV = dict(os.environ, PATH="/Users/zay/.nvm/versions/node/v22.23.5/bin:" + os.environ["PATH"], CI="1")
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IMG = "https://isaiahbjork.github.io/fold-and-grain/img"
 
@@ -278,7 +278,7 @@ PAGES = [
 <p>Yes. Order up to five free 10 × 10 cm samples from the Materials page. They arrive in an envelope in 3 working days.</p>"""),
     ("privacy", "Privacy, briefly", "", None),  # body from POLICIES (the CLI app has no write_legal_policies scope)
     ("terms", "Terms of sale", "", None),
-    ("reviews", "Reviews", "reviews", """<p>4.8 from 2,416 homes. Photographed in their homes, with our replies. We reply to every review under four stars, in public, and say what we changed.</p>"""),
+    ("reviews", "Reviews", "reviews", """<p>Photographed in their homes, with our replies. We reply to every review under four stars, in public, and say what we changed.</p>"""),
 ]
 
 

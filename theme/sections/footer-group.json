@@ -32,7 +32,8 @@
         "rooms"
       ],
       "settings": {
-        "legal": "footer-legal"
+        "legal": "footer-legal",
+        "note": "Names, reviews and figures on this site are illustrative."
       }
     }
   },

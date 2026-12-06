@@ -5,6 +5,7 @@
       "settings": {
         "button_link": "/products/module-shelf",
         "button2_link": "#build",
+        "proof_product": "module-shelf",
         "image": "shopify://shop_images/fg-hero-living.webp",
         "image_mobile": "shopify://shop_images/fg-hero-living-tall.webp"
       }
