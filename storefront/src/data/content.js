@@ -2,7 +2,7 @@
 
 export const ROOMS = [
   {
-    id: 'living', name: 'Living room', icon: 'living', caption: 'Natural oak, 3 × 4 shelf', px: 45,
+    id: 'living', name: 'Living room', icon: 'living', caption: 'Natural oak, 3 × 3 shelf', px: 45,
     alt: 'Living room in late light: a natural oak Module Shelf with books, ceramics and a trailing plant, a natural oak Low Bench as a coffee table on a wool rug, and a boucle armchair with rust and fern cushions beside a natural oak Side Table',
     spots: [{ h: 'module-shelf', x: 51, y: 50 }, { h: 'low-bench', x: 57, y: 69 }, { h: 'side-table', x: 8, y: 69 }, { h: 'textile-cushion', x: 24, y: 56 }],
   },

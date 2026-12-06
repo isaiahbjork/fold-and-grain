@@ -369,7 +369,7 @@ def step_menus():
 FILES = [
     ("fg-hero-living.webp", "hero-living-2400.webp", "A natural oak Module Shelf with books and ceramics and a smoked oak side table, in late window light"),
     ("fg-hero-living-tall.webp", "hero-living-tall-900.webp", "A natural oak Module Shelf with books and ceramics, in late window light"),
-    ("fg-room-living.webp", "room-living-1600.webp", "Living room with a natural oak 3 × 4 shelf and a side table"),
+    ("fg-room-living.webp", "room-living-1600.webp", "Living room with a natural oak 3 × 3 shelf and a side table"),
     ("fg-room-bedroom.webp", "room-bedroom-1600.webp", "Guest room with the daybed in oat and a two-bay shelf"),
     ("fg-room-study.webp", "room-study-1600.webp", "Study with a smoked oak credenza shelf and the low bench"),
     ("fg-rev-1.webp", "rev-1-700.webp", "A customer's natural oak shelf in their living room"),
