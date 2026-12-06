@@ -4,6 +4,10 @@ A custom Shopify Online Store 2.0 theme and storefront for modular solid-oak fur
 
 ![The configurator: adding a bay and a level, switching from natural to smoked to black-stained oak, turning the shelf, and tapping a cubby to add a door](docs/scroll.gif)
 
+**Case study (60 s)** · click the frame to play
+
+[![Fold & Grain case study video, 60 seconds](docs/case-study-poster.jpg)](https://isaiahbjork.github.io/fold-and-grain/case-study.mp4)
+
 **Live site:** https://isaiahbjork.github.io/fold-and-grain/ · [configurator](https://isaiahbjork.github.io/fold-and-grain/module-shelf.html)
 
 **Live Shopify store:** https://fold-and-grain-demo.myshopify.com (password: maiyia) · test payments: card number 1, any future expiry, any CVC
