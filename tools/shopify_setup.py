@@ -278,7 +278,7 @@ PAGES = [
 <p>Yes. Order up to five free 10 × 10 cm samples from the Materials page. They arrive in an envelope in 3 working days.</p>"""),
     ("privacy", "Privacy, briefly", "", None),  # body from POLICIES (the CLI app has no write_legal_policies scope)
     ("terms", "Terms of sale", "", None),
-    ("reviews", "Reviews", "reviews", """<p>Photographed in their homes, with our replies. We reply to every review under four stars, in public, and say what we changed.</p>"""),
+    ("reviews", "Reviews", "reviews", """<p>Reviews from owners, photographed in their homes, appear here with our replies. We reply to every review under four stars, in public, and say what we changed.</p>"""),
 ]
 
 
