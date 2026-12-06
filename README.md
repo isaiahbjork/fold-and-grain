@@ -51,6 +51,7 @@ Shopify Liquid (OS 2.0 sections, blocks, line-item properties and the AJAX cart)
 - **GLB export in the browser.** "View in your room" builds a GLB from the current scene (finish, texture, reeds, every front) on the device, so AR always matches the configuration.
 - **Shopify-native commerce.** Fitted-set fronts are real variants priced 10% lower. Bundles are linked with `_bundle` line properties, the gift line uses `_gift` with an automatic discount, and "Pairs with" falls back to `recommendations` with `intent=complementary`. Payment reassurance uses `payment_terms` and `shop.enabled_payment_types`.
 - **Honest dates.** Delivery counts business days and skips US holidays, lead time depends on the finish, and the 2 pm New York cut-off has its own countdown.
+- **No borrowed proof.** In the theme, review scores read the `reviews.rating` and `reviews.rating_count` metafields a reviews app writes and stay hidden at zero; the assembly stat and "Verified buyer" show only when filled in; `badge:` tags show only for badges on the theme's list. The static storefront keeps its sample reviews.
 - **Accessibility and motion.** The configurator is a real form, with radio groups, labelled steppers and `aria-live` price and date announcements. Reduced motion turns off Lenis and GSAP, shows the assembly in its final state, and puts the 3D stage behind a "View in 3D" button.
 
 ## Performance
